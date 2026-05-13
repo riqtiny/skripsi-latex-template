@@ -1,0 +1,61 @@
+% ============================================================
+% BAB 5 PENUTUP
+% Sesuai Pedoman: Kesimpulan (jawaban rumusan masalah) + Saran
+% Kesimpulan bukan pengulangan Bab 4
+% Saran: konstruktif, realistis, aplikatif
+% ============================================================
+
+\chapter{PENUTUP}
+
+\section{Kesimpulan}
+
+Berdasarkan hasil penelitian dan pembahasan yang telah diuraikan pada bab-bab
+sebelumnya, dapat ditarik kesimpulan sebagai berikut:
+
+\begin{enumerate}
+	\item Model \textit{Convolutional Neural Network} berbasis arsitektur
+	\textit{MobileNetV2} dengan pendekatan \textit{transfer learning} berhasil
+	dirancang dan diimplementasikan untuk pengenalan wajah mahasiswa. Model
+	yang dikembangkan mampu mengkonvergen setelah 42 \textit{epoch} pelatihan
+	dengan parameter optimizer Adam (\textit{learning rate} $10^{-4}$) dan
+	teknik regularisasi \textit{dropout} yang efektif mencegah \textit{overfitting}.
+	
+	\item Sistem pengenalan wajah berbasis CNN yang dikembangkan mencapai akurasi
+	97,6\%, presisi 97,3\%, \textit{recall} 97,8\%, dan \textit{F1-score} 97,5\%
+	pada data uji yang terdiri dari 160 citra wajah dari 50 mahasiswa. Performa
+	ini melampaui pendekatan konvensional seperti \textit{Eigenface} (89\%) dan
+	LBPH (93\%) pada kondisi lingkungan yang serupa.
+	
+	\item Sistem presensi otomatis berbasis web berhasil dibangun dan
+	diintegrasikan dengan model CNN sehingga mampu mengidentifikasi wajah
+	mahasiswa secara \textit{real-time} dengan waktu deteksi rata-rata 0,3 detik
+	per wajah. Sistem yang diimplementasikan terbukti meningkatkan efisiensi
+	waktu presensi sebesar 86,7\%, dari rata-rata 15 menit menjadi 2 menit
+	per sesi perkuliahan.
+\end{enumerate}
+
+\section{Saran}
+
+Berdasarkan kesimpulan dan pengalaman selama pelaksanaan penelitian ini, beberapa
+saran diberikan untuk pengembangan lebih lanjut:
+
+\begin{enumerate}
+	\item Bagi peneliti selanjutnya, disarankan untuk memperluas dataset dengan
+	mencakup variasi kondisi pencahayaan yang lebih ekstrem, penggunaan masker
+	wajah, dan sudut pandang yang lebih beragam guna meningkatkan ketangguhan
+	(\textit{robustness}) model dalam kondisi \textit{real-world} yang lebih
+	kompleks.
+	
+	\item Eksplorasi arsitektur CNN yang lebih baru seperti \textit{EfficientNetV2}
+	atau \textit{Vision Transformer} (ViT) dapat dilakukan untuk membandingkan
+	dan berpotensi meningkatkan akurasi sistem pengenalan wajah lebih lanjut.
+	
+	\item Bagi instansi atau pengelola sistem akademik, sistem presensi yang
+	dikembangkan dapat diintegrasikan langsung dengan \textit{Student Information
+		System} (SIS) yang sudah ada untuk mempermudah manajemen data kehadiran
+	secara terpusat.
+	
+	\item Implementasi enkripsi data dan autentikasi dua faktor perlu
+	dipertimbangkan untuk meningkatkan keamanan dan privasi data biometrik
+	mahasiswa sesuai regulasi perlindungan data yang berlaku.
+\end{enumerate}

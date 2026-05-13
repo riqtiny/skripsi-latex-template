@@ -1,0 +1,150 @@
+% ============================================================
+% BAB 3 METODE PENELITIAN
+% Sesuai Pedoman: Alat, bahan, algoritma, prosedur implementasi
+% Disajikan juga sebagai bagan/gambar alur penelitian
+% ============================================================
+
+\chapter{METODE PENELITIAN}
+
+Metode penelitian yang digunakan dalam pengembangan sistem presensi mahasiswa
+berbasis pengenalan wajah ini mengadopsi pendekatan \textit{prototype} yang
+dikombinasikan dengan metodologi \textit{CRISP-DM} (\textit{Cross Industry Standard
+	Process for Data Mining}) untuk bagian pengembangan model \textit{machine learning}.
+Secara keseluruhan, alur penelitian dapat dilihat pada Gambar \ref{fig:alur_penelitian}.
+
+\begin{figure}[H]
+	\centering
+	% Ganti dengan gambar flowchart penelitian Anda
+	% \includegraphics[width=0.7\textwidth]{images/alur_penelitian}
+	\fbox{\parbox{0.7\textwidth}{\centering\vspace{2cm}
+			[Gambar Alur Penelitian]\\\vspace{2cm}}}
+	\caption{Tahapan Penelitian}
+	\label{fig:alur_penelitian}
+\end{figure}
+
+\section{Alat dan Bahan Penelitian}
+
+\subsection{Kebutuhan Perangkat Keras}
+
+Perangkat keras yang digunakan dalam penelitian ini tercantum pada Tabel
+\ref{tab:perangkat_keras}.
+
+\begin{table}[H]
+	\caption{Kebutuhan Perangkat Keras}
+	\label{tab:perangkat_keras}
+	\centering
+	\begin{tabularx}{\textwidth}{|c|X|X|}
+		\hline
+		\textbf{No} & \textbf{Perangkat} & \textbf{Spesifikasi} \\
+		\hline
+		1 & Komputer / \textit{Laptop} &
+		Prosesor AMD Ryzen 7, RAM 16 GB, GPU NVIDIA GTX 1660 \\
+		\hline
+		2 & Kamera \textit{Webcam} &
+		Resolusi 1080p, 30 FPS \\
+		\hline
+		3 & Koneksi Internet &
+		Minimal 10 Mbps untuk pengunduhan \textit{dataset} \\
+		\hline
+	\end{tabularx}
+\end{table}
+
+\subsection{Kebutuhan Perangkat Lunak}
+
+Perangkat lunak yang digunakan dalam penelitian ini tercantum pada Tabel
+\ref{tab:perangkat_lunak}.
+
+\begin{table}[H]
+	\caption{Kebutuhan Perangkat Lunak}
+	\label{tab:perangkat_lunak}
+	\centering
+	\begin{tabularx}{\textwidth}{|c|X|X|}
+		\hline
+		\textbf{No} & \textbf{Perangkat Lunak} & \textbf{Versi / Keterangan} \\
+		\hline
+		1 & CachyOS (Arch-based Linux) & Kernel 6.x.x \\
+		\hline
+		2 & Python & 3.11 \\
+		\hline
+		3 & TensorFlow / Keras & 2.13.0 \\
+		\hline
+		4 & OpenCV & 4.8.0 \\
+		\hline
+		5 & Flask & 3.0.0 \\
+		\hline
+		6 & NumPy & 1.24.0 \\
+		\hline
+		7 & Scikit-learn & 1.3.0 \\
+		\hline
+		8 & MySQL & 8.0 \\
+		\hline
+		9 & Visual Studio Code & Terbaru \\
+		\hline
+	\end{tabularx}
+\end{table}
+
+\section{Tahapan Penelitian}
+
+\subsection{Pengumpulan Data}
+
+Pengumpulan data dilakukan dengan merekam wajah mahasiswa Program Studi
+Informatika menggunakan kamera \textit{webcam} resolusi 1080p. Setiap mahasiswa
+direkam dari beberapa sudut pandang dan ekspresi untuk mendapatkan variasi
+yang representatif. Total dataset yang dikumpulkan terdiri dari 500 citra wajah
+dari 50 mahasiswa, dengan masing-masing 10 sampel per individu.
+
+\subsection{Pra-Pemrosesan Data (\textit{Preprocessing})}
+
+Tahapan pra-pemrosesan data meliputi beberapa langkah sebagai berikut:
+
+\begin{enumerate}
+	\item Deteksi dan \textit{cropping} area wajah menggunakan \textit{Haar Cascade
+		Classifier} yang tersedia di OpenCV.
+	\item \textit{Resizing} citra wajah ke ukuran standar $224 \times 224$ piksel
+	sesuai input yang dibutuhkan \textit{MobileNetV2}.
+	\item Normalisasi nilai piksel ke rentang $[0, 1]$ dengan membagi seluruh
+	nilai piksel dengan 255.
+	\item Augmentasi data menggunakan teknik rotasi ($\pm15°$), \textit{flipping}
+	horizontal, dan \textit{brightness adjustment} untuk memperluas variasi dataset.
+	\item Pembagian dataset menjadi 80\% data latih, 10\% data validasi, dan
+	10\% data uji.
+\end{enumerate}
+
+\subsection{Pengembangan Model CNN}
+
+Pengembangan model CNN menggunakan arsitektur \textit{MobileNetV2} dengan pendekatan
+\textit{transfer learning}. Bobot awal model diinisialisasi dari model \textit{pre-trained}
+pada dataset \textit{ImageNet}. Lapisan \textit{classifier} kustom ditambahkan pada
+bagian atas model dengan konfigurasi sebagai berikut:
+
+\begin{enumerate}
+	\item \textit{Global Average Pooling} layer
+	\item \textit{Dense} layer dengan 256 neuron dan aktivasi \textit{ReLU}
+	\item \textit{Dropout} layer dengan \textit{rate} 0.3
+	\item \textit{Dense} output layer dengan 50 neuron (sesuai jumlah kelas)
+	dan aktivasi \textit{Softmax}
+\end{enumerate}
+
+Pelatihan model dilakukan dengan parameter:
+\begin{itemize}
+	\item \textit{Optimizer}: Adam dengan \textit{learning rate} $10^{-4}$
+	\item \textit{Loss function}: Categorical Crossentropy
+	\item \textit{Batch size}: 32
+	\item \textit{Epochs}: 50 (dengan \textit{early stopping})
+\end{itemize}
+
+\subsection{Implementasi Sistem}
+
+Sistem presensi diimplementasikan sebagai aplikasi web menggunakan \textit{framework}
+Flask dengan arsitektur \textit{Model-View-Controller} (MVC). Alur kerja sistem secara
+umum dimulai dari kamera menangkap citra wajah secara \textit{real-time}, kemudian
+citra diproses oleh model CNN untuk mengidentifikasi mahasiswa, dan hasil identifikasi
+dicatat secara otomatis ke basis data MySQL.
+
+\subsection{Pengujian Sistem}
+
+Pengujian dilakukan dalam dua tahap. Pertama, pengujian model menggunakan metrik
+evaluasi yang meliputi akurasi (\textit{accuracy}), presisi (\textit{precision}),
+\textit{recall}, dan \textit{F1-score}. Kedua, pengujian sistem secara keseluruhan
+menggunakan metode \textit{black box testing} untuk memastikan setiap fungsi berjalan
+sesuai spesifikasi yang telah ditetapkan.

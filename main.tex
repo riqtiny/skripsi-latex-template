@@ -1,0 +1,90 @@
+\documentclass[12pt, a4paper, oneside]{report}
+
+% Load semua konfigurasi dan package
+\input{config/setup}
+
+% ============================================================
+% INFORMASI SKRIPSI - EDIT DI SINI
+% ============================================================
+\newcommand{\JudulSkripsi}{Implementasi \textit{Convolutional Neural Network} untuk Pengenalan Wajah Mahasiswa dalam Sistem Presensi Otomatis}
+\newcommand{\JudulSkripsiEN}{Implementation of Convolutional Neural Network for Student Face Recognition in Automatic Attendance System}
+\newcommand{\NamaMahasiswa}{Mikail Thoriq Kariemshah Banowo}
+\newcommand{\NPM}{50422881}
+\newcommand{\ProdiNama}{Informatika}
+\newcommand{\NamaPembimbing}{Prof. Dr. Nama Pembimbing, S.Kom., M.Sc.}
+\newcommand{\NamaPembimbingDua}{} % Kosongkan jika hanya 1 pembimbing
+\newcommand{\TanggalSidang}{27 Februari 2026}
+\newcommand{\TanggalLulus}{27 Februari 2026}
+\newcommand{\TanggalPembuatan}{Juni 2026}
+\newcommand{\TahunSkripsi}{2026}
+\newcommand{\KotaSkripsi}{JAKARTA}
+% Panitia Ujian
+\newcommand{\NamaKetua}{Dr. Ravi Ahmad Salim}
+\newcommand{\NamaSekretaris}{Prof. Dr. Wahyudi Priyono}
+\newcommand{\NamaPengujiSatu}{Dr. Nama Penguji Pertama, S.Kom., M.T.}
+\newcommand{\NamaPengujiDua}{Dr. Nama Penguji Kedua, S.Kom., M.M.}
+\newcommand{\NamaKepalaBAASidang}{Dr. Edi Sukirman, S.Si., MM., M.I.Kom.}
+% Kata Kunci
+\newcommand{\KataKunci}{\textit{Convolutional Neural Network}, Pengenalan Wajah, Sistem Presensi, \textit{Deep Learning}}
+\newcommand{\Keywords}{\textit{Convolutional Neural Network}, Face Recognition, Attendance System, \textit{Deep Learning}}
+\newcommand{\TahunDaftarPustaka}{2015-2025}
+\newcommand{\JumlahHalamanRomawi}{xiii}
+\newcommand{\JumlahHalamanIsi}{65}
+
+% ============================================================
+\begin{document}
+	
+	% ============================================================
+	% BAGIAN AWAL
+	% ============================================================
+	\pagenumbering{roman}
+	\setcounter{page}{1}
+	
+	% Halaman Judul (dihitung tapi tidak dicetak nomornya)
+	\input{frontmatter/halaman_judul}
+	
+	% Pernyataan Orisinalitas (halaman ii)
+	\input{frontmatter/pernyataan_orisinalitas}
+	
+	% Lembar Pengesahan (halaman iii)
+	\input{frontmatter/lembar_pengesahan}
+	
+	% Abstrak (halaman iv)
+	\input{frontmatter/abstrak}
+	
+	% Abstract (halaman v)
+	\input{frontmatter/abstract}
+	
+	% Kata Pengantar (halaman vi)
+	\input{frontmatter/kata_pengantar}
+	
+	% Daftar Isi, Tabel, Gambar, Lampiran (halaman vii dst)
+	\input{frontmatter/daftar_gambar_tabel}
+	
+	% ============================================================
+	% BAGIAN ISI
+	% ============================================================
+	\cleardoublepage
+	\pagenumbering{arabic}
+	\setcounter{page}{1}
+	
+	% Setup header/footer untuk bagian isi
+	\pagestyle{isi}
+	
+	\input{chapters/bab1_pendahuluan}
+	\input{chapters/bab2_tinjauan_pustaka}
+	\input{chapters/bab3_metode_penelitian}
+	\input{chapters/bab4_hasil_pembahasan}
+	\input{chapters/bab5_penutup}
+	
+	% ============================================================
+	% BAGIAN AKHIR
+	% ============================================================
+	
+	% Daftar Pustaka (penomoran lanjutan)
+	\input{backmatter/daftar_pustaka}
+	
+	% Lampiran
+	\input{backmatter/lampiran}
+	
+\end{document}

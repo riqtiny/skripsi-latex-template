@@ -1,0 +1,190 @@
+% ============================================================
+% KONFIGURASI PACKAGE & FORMAT - FIXED VERSION
+% Sesuai Buku Pedoman Skripsi Informatika Gunadarma 2025
+% Tested on CachyOS (TeX Live)
+% ============================================================
+
+% --- ENCODING & BAHASA ---
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}   % FIX: ganti 'bahasa' -> 'indonesian'
+\usepackage{csquotes}
+
+% --- FONT: Times New Roman substitute ---
+% FIX: Gunakan 'times' bukan 'mathptmx' jika TFM tidak ditemukan
+\usepackage{times}
+
+% Courier New untuk kode program
+\usepackage{courier}
+
+% --- UKURAN KERTAS & MARGIN ---
+\usepackage[
+a4paper,
+top=4cm,
+bottom=3cm,
+left=4cm,
+right=3cm,
+headheight=15pt,
+headsep=1cm
+]{geometry}
+
+% --- SPASI ---
+\usepackage{setspace}
+\setstretch{1.5}
+
+% --- HEADER & FOOTER ---
+\usepackage{fancyhdr}
+
+\fancypagestyle{babpertama}{
+	\fancyhf{}
+	\fancyfoot[C]{\thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+\fancypagestyle{isi}{
+	\fancyhf{}
+	\fancyhead[R]{\thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+\fancypagestyle{awal}{
+	\fancyhf{}
+	\fancyfoot[C]{\thepage}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+\fancypagestyle{tanpanomor}{
+	\fancyhf{}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+% --- GRAFIK & GAMBAR ---
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[
+font=normalsize,
+labelfont=bf,
+justification=centering
+]{caption}
+\usepackage{subcaption}
+
+% --- TABEL ---
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+
+% --- HYPERLINK ---
+\usepackage[
+colorlinks=true,
+linkcolor=black,
+citecolor=black,
+urlcolor=black,
+bookmarks=true,
+unicode=true
+]{hyperref}
+\usepackage{bookmark}
+
+% --- DAFTAR ISI ---
+\usepackage{tocloft}
+
+\renewcommand{\cftchapfont}{\bfseries\fontsize{14}{16}\selectfont}
+\renewcommand{\cftchappagefont}{\bfseries\fontsize{14}{16}\selectfont}
+\renewcommand{\cftsecfont}{\fontsize{12}{14}\selectfont}
+\renewcommand{\cftsubsecfont}{\fontsize{12}{14}\selectfont}
+
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{3\baselineskip}
+
+\setcounter{tocdepth}{3}
+\setcounter{secnumdepth}{3}
+
+% --- FORMAT BAB ---
+\usepackage{titlesec}
+
+\titleformat{\chapter}[block]
+{\centering\bfseries\fontsize{14}{16}\selectfont}
+{\thechapter.}
+{1em}
+{\MakeUppercase}
+
+\titlespacing*{\chapter}{0pt}{0pt}{2\baselineskip}
+
+\titleformat{\section}[block]
+{\bfseries\fontsize{12}{14}\selectfont}
+{\thesection.}
+{1em}
+{}
+
+\titlespacing*{\section}{0pt}{\baselineskip}{\baselineskip}
+
+\titleformat{\subsection}[block]
+{\bfseries\fontsize{12}{14}\selectfont}
+{\thesubsection.}
+{1em}
+{}
+
+\titlespacing*{\subsection}{0pt}{\baselineskip}{\baselineskip}
+
+% --- PENOMORAN ---
+\renewcommand{\thechapter}{\arabic{chapter}}
+\renewcommand{\thesection}{\thechapter.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+
+% --- PENOMORAN GAMBAR & TABEL ---
+\usepackage{chngcntr}
+\counterwithin{figure}{chapter}
+\counterwithin{table}{chapter}
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+
+% --- DAFTAR PUSTAKA (HARVARD) ---
+\usepackage[
+backend=biber,
+style=authoryear,
+sorting=nyt,
+dashed=false,
+maxnames=99,
+minnames=1
+]{biblatex}
+\addbibresource{references/pustaka.bib}
+
+\setlength{\bibitemsep}{2\baselineskip}
+\setlength{\bibparsep}{0pt}
+
+% --- PARAGRAF ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5\baselineskip}
+
+% --- LISTING KODE ---
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstset{
+	basicstyle=\fontsize{8}{9}\selectfont\ttfamily,
+	breaklines=true,
+	frame=single,
+	numbers=left,
+	numberstyle=\tiny,
+	tabsize=4,
+	showstringspaces=false,
+	captionpos=b,
+}
+
+% --- MATEMATIKA ---
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% --- UTILITAS ---
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{etoolbox}
+\usepackage{ragged2e}    % untuk \justifying
+
+% --- Atur halaman pertama bab ---
+\patchcmd{\chapter}
+{\thispagestyle{plain}}
+{\thispagestyle{babpertama}}
+{}{}

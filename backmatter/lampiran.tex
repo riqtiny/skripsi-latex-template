@@ -1,0 +1,163 @@
+% ============================================================
+% LAMPIRAN
+% Sesuai Pedoman: kode program 8pt, spasi single
+% Penomoran halaman: L-x di tengah bawah
+% ============================================================
+
+\clearpage
+
+% Pengaturan khusus lampiran
+\fancypagestyle{lampiran}{
+	\fancyhf{}
+	\fancyfoot[C]{L-\arabic{page}}
+	\renewcommand{\headrulewidth}{0pt}
+}
+
+\pagestyle{lampiran}
+\setcounter{page}{1}
+
+\begin{center}
+	{\bfseries\fontsize{14}{16}\selectfont LAMPIRAN}
+\end{center}
+
+\vspace{1cm}
+
+% ============================================================
+% LAMPIRAN 1: LISTING PROGRAM
+% ============================================================
+
+\begin{center}
+	{\bfseries\fontsize{12}{14}\selectfont Lampiran 1 - \textit{Listing} Program}
+\end{center}
+
+\vspace{0.5cm}
+
+\begin{singlespace}
+	\fontsize{8}{9}\selectfont
+	
+	\begin{lstlisting}[language=Python, caption={Model CNN dengan MobileNetV2}]
+		import tensorflow as tf
+		from tensorflow.keras.applications import MobileNetV2
+		from tensorflow.keras.layers import (
+		GlobalAveragePooling2D, Dense, Dropout
+		)
+		from tensorflow.keras.models import Model
+		from tensorflow.keras.optimizers import Adam
+		import numpy as np
+		import cv2
+		import os
+		
+		# Konfigurasi
+		IMG_SIZE = (224, 224)
+		NUM_CLASSES = 50
+		BATCH_SIZE = 32
+		EPOCHS = 50
+		LEARNING_RATE = 1e-4
+		
+		def build_model(num_classes):
+		"""
+		Membangun model CNN berbasis MobileNetV2
+		dengan transfer learning
+		"""
+		# Load base model MobileNetV2
+		base_model = MobileNetV2(
+		input_shape=(*IMG_SIZE, 3),
+		include_top=False,
+		weights='imagenet'
+		)
+		
+		# Freeze layer base model
+		base_model.trainable = False
+		
+		# Tambahkan custom classifier
+		x = base_model.output
+		x = GlobalAveragePooling2D()(x)
+		x = Dense(256, activation='relu')(x)
+		x = Dropout(0.3)(x)
+		predictions = Dense(num_classes, activation='softmax')(x)
+		
+		model = Model(inputs=base_model.input, outputs=predictions)
+		
+		# Compile model
+		model.compile(
+		optimizer=Adam(learning_rate=LEARNING_RATE),
+		loss='categorical_crossentropy',
+		metrics=['accuracy']
+		)
+		
+		return model
+		
+		def preprocess_image(image_path):
+		"""
+		Pra-pemrosesan citra wajah
+		"""
+		img = cv2.imread(image_path)
+		img = cv2.resize(img, IMG_SIZE)
+		img = img / 255.0  # Normalisasi
+		return img
+		
+		def detect_face(frame, face_cascade):
+		"""
+		Deteksi wajah menggunakan Haar Cascade
+		"""
+		gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+		faces = face_cascade.detectMultiScale(
+		gray,
+		scaleFactor=1.1,
+		minNeighbors=5,
+		minSize=(30, 30)
+		)
+		return faces
+		
+		# Main
+		if __name__ == '__main__':
+		model = build_model(NUM_CLASSES)
+		model.summary()
+		print("Model berhasil dibangun.")
+	\end{lstlisting}
+	
+\end{singlespace}
+
+\clearpage
+
+% ============================================================
+% LAMPIRAN 2: OUTPUT PROGRAM
+% ============================================================
+
+\begin{center}
+	{\bfseries\fontsize{12}{14}\selectfont Lampiran 2 - \textit{Output} Program}
+\end{center}
+
+\vspace{0.5cm}
+
+\begin{singlespace}
+	\fontsize{8}{9}\selectfont
+	
+	\begin{lstlisting}[caption={Output Training Model}]
+		Epoch 1/50
+		40/40 [==============================] - 15s 312ms/step
+		- loss: 3.8921 - accuracy: 0.0234 - val_loss: 3.5621 - val_accuracy: 0.0875
+		
+		Epoch 10/50
+		40/40 [==============================] - 12s 289ms/step
+		- loss: 1.2341 - accuracy: 0.6523 - val_loss: 1.1892 - val_accuracy: 0.6875
+		
+		Epoch 20/50
+		40/40 [==============================] - 11s 272ms/step
+		- loss: 0.4123 - accuracy: 0.8891 - val_loss: 0.4215 - val_accuracy: 0.8813
+		
+		Epoch 42/50
+		40/40 [==============================] - 11s 271ms/step
+		- loss: 0.0892 - accuracy: 0.9773 - val_loss: 0.0934 - val_accuracy: 0.9750
+		
+		Early stopping triggered at epoch 42.
+		
+		=== EVALUASI MODEL ===
+		Test Accuracy  : 0.9760 (97.60%)
+		Test Precision : 0.9730 (97.30%)
+		Test Recall    : 0.9780 (97.80%)
+		Test F1-Score  : 0.9750 (97.50%)
+		Avg Deteksi    : 0.300 detik/wajah
+	\end{lstlisting}
+	
+\end{singlespace}

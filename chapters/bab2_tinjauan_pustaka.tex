@@ -1,0 +1,123 @@
+% ============================================================
+% BAB 2 TINJAUAN PUSTAKA
+% Sesuai Pedoman: Landasan teori + penelitian terdahulu
+% Min 20 sumber: 70% jurnal ilmiah, 30% lainnya
+% Kemutakhiran: 10 tahun terakhir
+% ============================================================
+
+\chapter{TINJAUAN PUSTAKA}
+
+\section{\textit{Computer Vision}}
+
+\textit{Computer vision} merupakan bidang ilmu komputer yang berfokus pada
+pengembangan sistem komputer untuk dapat menginterpretasikan dan memahami
+informasi visual dari dunia nyata, seperti gambar dan video digital. Tujuan utama
+\textit{computer vision} adalah memungkinkan komputer untuk melakukan tugas-tugas
+visual yang biasanya dilakukan oleh sistem penglihatan manusia, seperti pengenalan
+objek, segmentasi citra, deteksi wajah, dan pelacakan gerakan (Szeliski, 2022).
+
+Dalam konteks akademik dan industri, \textit{computer vision} telah diaplikasikan
+dalam berbagai domain, mulai dari sistem keamanan berbasis pengawasan otomatis,
+diagnosis medis melalui analisis citra radiologi, kendaraan otonom, hingga sistem
+kontrol kualitas pada lini produksi manufaktur. Perkembangan pesat \textit{deep
+	learning} dalam satu dekade terakhir telah mendorong kemajuan signifikan dalam
+kemampuan \textit{computer vision} modern (Voulodimos \textit{et al}., 2018).
+
+\section{\textit{Convolutional Neural Network} (CNN)}
+
+\textit{Convolutional Neural Network} (CNN) merupakan kelas dari jaringan saraf tiruan
+(\textit{artificial neural network}) yang dirancang secara khusus untuk memproses
+data yang memiliki struktur grid, seperti citra digital. CNN pertama kali
+diperkenalkan oleh Lecun \textit{et al}. (1998) melalui arsitektur LeNet untuk
+pengenalan tulisan tangan, dan sejak saat itu telah berkembang menjadi fondasi utama
+sistem \textit{computer vision} modern.
+
+Arsitektur CNN secara umum terdiri atas beberapa lapisan utama yang bekerja
+secara hierarkis dalam mengekstrak fitur dari citra input. Lapisan-lapisan tersebut
+meliputi lapisan konvolusi (\textit{convolutional layer}), lapisan \textit{pooling},
+lapisan normalisasi, dan lapisan \textit{fully connected} (Zhang \textit{et al}., 2023).
+
+\subsection{Lapisan Konvolusi (\textit{Convolutional Layer})}
+
+Lapisan konvolusi merupakan komponen inti dari CNN yang bertugas mengekstrak
+fitur-fitur lokal dari citra input menggunakan \textit{filter} atau \textit{kernel}
+berukuran kecil yang digeser (\textit{sliding}) secara sistematis di seluruh area citra.
+Operasi konvolusi dapat diformulasikan sebagai berikut:
+
+\begin{equation}
+	S(i,j) = (I * K)(i,j) = \sum_{m}\sum_{n} I(i+m, j+n) \cdot K(m,n)
+	\label{eq:konvolusi}
+\end{equation}
+
+di mana $I$ merupakan citra input, $K$ adalah \textit{kernel} konvolusi, dan $S(i,j)$
+adalah nilai piksel pada peta fitur (\textit{feature map}) hasil konvolusi (Chen
+\textit{et al}., 2022).
+
+\subsection{Lapisan \textit{Pooling}}
+
+Lapisan \textit{pooling} berfungsi untuk mengurangi dimensi spasial dari \textit{feature
+	map} hasil konvolusi sehingga jumlah parameter model berkurang dan komputasi menjadi
+lebih efisien. Operasi \textit{max pooling} yang paling umum digunakan mengambil
+nilai maksimum dari setiap wilayah \textit{pooling}.
+
+\section{Arsitektur \textit{MobileNetV2}}
+
+\textit{MobileNetV2} merupakan arsitektur CNN yang dikembangkan oleh Sandler
+\textit{et al}. (2018) dari Google yang dirancang khusus untuk perangkat mobile dan
+sistem \textit{embedded} dengan sumber daya komputasi terbatas. Inovasi utama
+\textit{MobileNetV2} adalah penggunaan blok \textit{inverted residual} dengan koneksi
+\textit{linear bottleneck} yang secara signifikan mengurangi jumlah parameter tanpa
+mengorbankan akurasi secara substansial.
+
+\section{Pengenalan Wajah (\textit{Face Recognition})}
+
+Pengenalan wajah (\textit{face recognition}) adalah teknologi biometrik yang
+mengidentifikasi atau memverifikasi identitas seseorang berdasarkan karakteristik
+wajahnya. Proses pengenalan wajah umumnya terdiri dari tiga tahap utama, yaitu
+deteksi wajah (\textit{face detection}), ekstraksi fitur (\textit{feature extraction}),
+dan pencocokan (\textit{matching}) (Kumar dan Singh, 2022).
+
+\section{\textit{Transfer Learning}}
+
+\textit{Transfer learning} merupakan teknik dalam \textit{machine learning} di mana
+pengetahuan yang diperoleh dari pelatihan model pada satu tugas atau dataset
+dimanfaatkan kembali sebagai titik awal untuk menyelesaikan tugas yang berbeda
+namun masih berkaitan (Pan dan Yang, 2020). Pendekatan ini sangat efektif ketika
+data berlabel yang tersedia untuk tugas target relatif terbatas.
+
+\section{Penelitian Terdahulu}
+
+Beberapa penelitian terdahulu yang relevan dengan topik pengenalan wajah dan sistem
+presensi otomatis dirangkum dalam Tabel \ref{tab:penelitian_terkait}.
+
+\begin{table}[H]
+	\caption{Penelitian Terkait}
+	\label{tab:penelitian_terkait}
+	\centering
+	\begin{tabularx}{\textwidth}{|c|X|X|X|X|}
+		\hline
+		\textbf{No} & \textbf{Penulis \& Tahun} &
+		\textbf{Metode} & \textbf{Hasil} & \textbf{Perbedaan} \\
+		\hline
+		1 & Chen, Li dan Wang (2022) &
+		\textit{Eigenface} + SVM &
+		Akurasi 89\% &
+		Penelitian ini menggunakan CNN yang lebih robust \\
+		\hline
+		2 & Sari, Jannah dan Meuraxa (2022) &
+		LBPH &
+		Akurasi 93\% &
+		Penelitian ini menggunakan \textit{deep learning} \\
+		\hline
+		3 & Firdaus, Rahman dan Kurniawan (2023) &
+		\textit{FaceNet} &
+		Akurasi 96\% &
+		Penelitian ini mengintegrasikan sistem presensi web \\
+		\hline
+	\end{tabularx}
+\end{table}
+
+Berdasarkan Tabel \ref{tab:penelitian_terkait}, dapat dilihat bahwa penelitian ini
+memiliki keunggulan dalam hal pendekatan yang digunakan, di mana arsitektur CNN
+berbasis \textit{MobileNetV2} dengan \textit{transfer learning} memberikan keseimbangan
+optimal antara akurasi dan efisiensi komputasi.

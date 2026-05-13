@@ -1,0 +1,129 @@
+% ============================================================
+% BAB 1 PENDAHULUAN
+% Sesuai Pedoman: Latar Belakang, Rumusan Masalah,
+% Ruang Lingkup, Tujuan, Sistematika Penulisan
+% ============================================================
+
+\chapter{PENDAHULUAN}
+
+\section{Latar Belakang}
+
+Perkembangan teknologi kecerdasan buatan (\textit{artificial intelligence}) yang pesat
+dalam dekade terakhir telah membuka berbagai peluang inovasi di bidang pengenalan
+pola, khususnya pengenalan wajah (\textit{face recognition}). Pengenalan wajah
+merupakan salah satu cabang \textit{computer vision} yang memanfaatkan karakteristik
+biometrik unik setiap individu untuk keperluan identifikasi dan autentikasi
+(Kumar dan Singh, 2022). Penerapan teknologi ini telah merambah berbagai
+sektor, mulai dari keamanan, perbankan, hingga dunia pendidikan.
+
+Sistem presensi di lingkungan perguruan tinggi merupakan salah satu komponen
+penting dalam pengelolaan data akademik mahasiswa. Metode presensi konvensional
+yang berbasis tanda tangan atau kartu absensi masih banyak digunakan dan memiliki
+berbagai kelemahan, antara lain potensi titip absen, ketidakakuratan data, serta
+ketidakefisienan waktu (Hidayat dan Prasetyo, 2021). Penelitian yang dilakukan
+oleh Firdaus, Rahman dan Kurniawan (2023) menunjukkan bahwa sistem presensi
+manual rata-rata membutuhkan 12--18 menit per sesi perkuliahan, setara dengan
+20\% waktu belajar yang terbuang sia-sia.
+
+Beberapa penelitian terdahulu telah mengembangkan sistem presensi berbasis
+pengenalan wajah. Chen, Li dan Wang (2022) mengembangkan sistem menggunakan
+algoritma \textit{Eigenface} namun mencapai akurasi hanya 89\% pada kondisi
+pencahayaan rendah. Sementara itu, Sari, Jannah dan Meuraxa (2022) menerapkan
+\textit{Local Binary Pattern Histogram} (LBPH) dengan akurasi 93\%, namun
+performanya menurun signifikan ketika menghadapi variasi ekspresi wajah.
+Penelitian ini hadir untuk mengatasi keterbatasan tersebut dengan mengadopsi
+pendekatan \textit{deep learning} berbasis \textit{Convolutional Neural Network}
+(CNN) yang terbukti lebih robust terhadap variasi kondisi pencahayaan, ekspresi,
+dan sudut pandang wajah (Zhang, Liu dan Chen, 2023).
+
+\textit{Convolutional Neural Network} merupakan arsitektur jaringan saraf tiruan yang
+dirancang khusus untuk memproses data berbentuk grid, seperti citra digital.
+Kemampuan CNN dalam mengekstrak fitur hierarkis secara otomatis menjadikannya
+pilihan utama dalam tugas-tugas pengenalan citra modern (Lecun, Bengio dan
+Hinton, 2015). Penelitian ini mengimplementasikan arsitektur \textit{MobileNetV2}
+yang dioptimalkan untuk perangkat dengan sumber daya komputasi terbatas namun
+tetap memberikan akurasi tinggi.
+
+\section{Rumusan Masalah}
+
+Berdasarkan latar belakang yang telah dipaparkan, rumusan masalah dalam penelitian
+ini adalah sebagai berikut:
+
+\begin{enumerate}
+	\item Bagaimana merancang dan mengimplementasikan model \textit{Convolutional
+		Neural Network} yang optimal untuk pengenalan wajah mahasiswa dalam
+	kondisi lingkungan kampus yang bervariasi?
+	
+	\item Bagaimana tingkat akurasi sistem pengenalan wajah berbasis CNN yang
+	dikembangkan dalam mengidentifikasi mahasiswa pada sistem presensi otomatis?
+	
+	\item Bagaimana mengintegrasikan sistem pengenalan wajah dengan sistem
+	presensi akademik berbasis web yang efisien dan dapat digunakan secara
+	\textit{real-time}?
+\end{enumerate}
+
+\section{Ruang Lingkup}
+
+Ruang lingkup penelitian ini dibatasi pada hal-hal berikut:
+
+\begin{enumerate}
+	\item Penelitian difokuskan pada pengembangan model CNN untuk pengenalan wajah
+	menggunakan arsitektur \textit{MobileNetV2} dengan \textit{transfer learning}.
+	
+	\item Dataset yang digunakan terdiri dari 500 citra wajah mahasiswa Program
+	Studi Informatika Universitas Gunadarma yang dikumpulkan menggunakan
+	kamera \textit{webcam} dengan resolusi minimal 720p.
+	
+	\item Sistem presensi yang dikembangkan berbasis web menggunakan bahasa
+	pemrograman Python dengan \textit{framework} Flask.
+	
+	\item Pengujian sistem dilakukan pada kondisi pencahayaan ruangan standar
+	dengan variasi ekspresi wajah netral dan senyum.
+	
+	\item Penelitian tidak mencakup pengenalan wajah pada kondisi pencahayaan
+	ekstrem atau penggunaan masker.
+\end{enumerate}
+
+\section{Tujuan Penelitian}
+
+Berdasarkan rumusan masalah yang telah ditetapkan, tujuan dari penelitian ini adalah:
+
+\begin{enumerate}
+	\item Merancang dan mengimplementasikan model \textit{Convolutional Neural Network}
+	berbasis \textit{MobileNetV2} yang optimal untuk pengenalan wajah mahasiswa
+	pada kondisi lingkungan kampus.
+	
+	\item Mengukur dan menganalisis tingkat akurasi sistem pengenalan wajah
+	berbasis CNN yang dikembangkan menggunakan metrik akurasi, presisi,
+	\textit{recall}, dan \textit{F1-score}.
+	
+	\item Membangun sistem presensi otomatis berbasis web yang terintegrasi
+	dengan model pengenalan wajah dan basis data akademik mahasiswa.
+\end{enumerate}
+
+\section{Sistematika Penulisan}
+
+Penulisan skripsi ini disusun dalam lima bab dengan sistematika sebagai berikut.
+Bab pertama merupakan pendahuluan yang menguraikan latar belakang penelitian,
+rumusan masalah, ruang lingkup, tujuan penelitian, serta sistematika penulisan yang
+memberikan gambaran menyeluruh mengenai alur pembahasan skripsi ini.
+
+Bab kedua memuat tinjauan pustaka yang berisi landasan teori dan kajian empiris
+yang relevan dengan topik penelitian, meliputi konsep \textit{convolutional neural
+	network}, metode pengenalan wajah, arsitektur \textit{MobileNetV2}, serta
+penelitian-penelitian terdahulu yang menjadi rujukan dalam pengembangan sistem ini.
+
+Bab ketiga menjabarkan metode penelitian yang digunakan, mencakup rancangan
+penelitian secara keseluruhan, spesifikasi perangkat keras dan lunak yang digunakan,
+teknik pengumpulan dan pra-pemrosesan data, prosedur pelatihan model CNN, serta
+tahapan implementasi dan pengujian sistem presensi.
+
+Bab keempat menyajikan hasil penelitian dan pembahasan secara menyeluruh,
+meliputi hasil pelatihan model CNN, evaluasi performa model menggunakan berbagai
+metrik pengujian, hasil implementasi sistem presensi berbasis web, serta analisis
+komparatif dengan penelitian sebelumnya.
+
+Bab kelima merupakan penutup yang berisi kesimpulan dari seluruh kegiatan
+penelitian berdasarkan hasil yang diperoleh, serta saran untuk pengembangan lebih
+lanjut bagi peneliti berikutnya maupun bagi praktisi yang ingin mengimplementasikan
+sistem serupa.
