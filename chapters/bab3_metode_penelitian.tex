@@ -6,11 +6,11 @@
 
 \chapter{METODE PENELITIAN}
 
-Metode penelitian yang digunakan dalam pengembangan sistem presensi mahasiswa
-berbasis pengenalan wajah ini mengadopsi pendekatan \textit{prototype} yang
-dikombinasikan dengan metodologi \textit{CRISP-DM} (\textit{Cross Industry Standard
-	Process for Data Mining}) untuk bagian pengembangan model \textit{machine learning}.
-Secara keseluruhan, alur penelitian dapat dilihat pada Gambar \ref{fig:alur_penelitian}.
+Metode penelitian yang digunakan dalam pengembangan sistem presensi mahasiswa berbasis pengenalan wajah ini mengadopsi pendekatan \textit{prototype} yang dikombinasikan dengan metodologi \textit{CRISP-DM} (\textit{Cross Industry Standard Process for Data Mining}) untuk bagian pengembangan model \textit{machine learning}. Secara keseluruhan, alur penelitian dapat dilihat pada Gambar \ref{fig:alur_penelitian}.
+
+Penerapan alur penelitian yang sistematis ini bertujuan untuk memastikan setiap tahapan pengembangan berjalan secara terkontrol dan terukur. Dengan menggabungkan fleksibilitas model \textit{prototype} dan keandalan siklus hidup data mining \textit{CRISP-DM}, penelitian ini mampu merespons perubahan kebutuhan sistem secara dinamis sambil tetap menjaga kualitas model pengenalan wajah. Hal ini penting untuk menghasilkan sistem presensi otomatis yang praktis dan berdaya guna tinggi.
+
+Model \textit{prototype} memfasilitasi komunikasi aktif antara pengembang dan calon pengguna sistem presensi di lingkungan Universitas Gunadarma. Melalui umpan balik berkelanjutan, desain antarmuka dan alur presensi web dapat disempurnakan secara iteratif. Sementara itu, metodologi \textit{CRISP-DM} menjamin proses pengumpulan dan pra-pemrosesan citra wajah dilakukan dengan ketat untuk menghasilkan data latih berkualitas tinggi yang siap diproses oleh model CNN.
 
 \begin{figure}[H]
 	\centering
@@ -24,10 +24,15 @@ Secara keseluruhan, alur penelitian dapat dilihat pada Gambar \ref{fig:alur_pene
 
 \section{Alat dan Bahan Penelitian}
 
+Penyusunan alat dan bahan penelitian merupakan langkah awal yang sangat penting untuk memastikan kelancaran seluruh proses eksperimen dan pengembangan sistem. Ketersediaan perangkat keras dan perangkat lunak yang memadai akan sangat memengaruhi efisiensi waktu pelatihan model kecerdasan buatan serta performa deteksi wajah secara \textit{real-time}. Oleh karena itu, spesifikasi perangkat yang digunakan harus dipilih secara cermat agar kompatibel dengan pustaka-pustaka pemrograman modern.
+
+Selain perangkat keras, bahan penelitian yang berupa dataset citra wajah mahasiswa juga menjadi faktor penentu utama keberhasilan pemodelan. Dataset tersebut memerlukan persiapan matang, mulai dari proses pengambilan gambar secara terkontrol hingga penentuan lingkungan komputasi yang stabil. Hal ini diperlukan untuk menghindari kendala teknis seperti ketidakcocokan versi pustaka pemrograman yang dapat menghambat integrasi sistem.
+
+Spesifikasi perangkat keras dan lunak yang digunakan dalam penelitian ini telah disesuaikan dengan standar pengembangan perangkat lunak berbasis \textit{deep learning}. Dengan memetakan kebutuhan alat dan bahan secara terperinci, diharapkan proses pengumpulan data, pelatihan model MobileNetV2, hingga \textit{deployment} sistem presensi otomatis berbasis web dapat berjalan secara konsisten dan terukur.
+
 \subsection{Kebutuhan Perangkat Keras}
 
-Perangkat keras yang digunakan dalam penelitian ini tercantum pada Tabel
-\ref{tab:perangkat_keras}.
+Perangkat keras yang digunakan dalam penelitian ini tercantum pada Tabel \ref{tab:perangkat_keras}.
 
 \begin{table}[H]
 	\caption{Kebutuhan Perangkat Keras}
@@ -49,10 +54,13 @@ Perangkat keras yang digunakan dalam penelitian ini tercantum pada Tabel
 	\end{tabularx}
 \end{table}
 
+Unit Pemroses Grafis (GPU) NVIDIA GTX 1660 yang terintegrasi pada komputer utama memainkan peran krusial dalam mempercepat proses pelatihan model \textit{Convolutional Neural Network}. Jaringan saraf tiruan dengan arsitektur MobileNetV2 memiliki jutaan parameter yang membutuhkan jutaan operasi perkalian matriks secara simultan. Dengan dukungan akselerasi CUDA dari GPU, waktu pelatihan model dapat dipangkas secara drastis dari hitungan hari menjadi hanya beberapa menit saja.
+
+Sementara itu, kamera \textit{webcam} resolusi 1080p bertindak sebagai sensor masukan utama untuk menangkap citra wajah mahasiswa secara \textit{real-time}. Resolusi yang tinggi dan \textit{frame rate} sebesar 30 FPS sangat penting untuk memastikan gambar yang dihasilkan memiliki detail tajam dan tidak kabur (\textit{blur}) saat mahasiswa bergerak. Spesifikasi memori RAM sebesar 16 GB juga memastikan bahwa komputer mampu menjalankan server lokal Flask, basis data MySQL, dan skrip pemrosesan citra OpenCV secara bersamaan tanpa kendala memori.
+
 \subsection{Kebutuhan Perangkat Lunak}
 
-Perangkat lunak yang digunakan dalam penelitian ini tercantum pada Tabel
-\ref{tab:perangkat_lunak}.
+Perangkat lunak yang digunakan dalam penelitian ini tercantum pada Tabel \ref{tab:perangkat_lunak}.
 
 \begin{table}[H]
 	\caption{Kebutuhan Perangkat Lunak}
@@ -83,46 +91,51 @@ Perangkat lunak yang digunakan dalam penelitian ini tercantum pada Tabel
 	\end{tabularx}
 \end{table}
 
+Sistem operasi CachyOS yang berbasis Arch Linux dipilih sebagai lingkungan pengembangan karena memiliki efisiensi manajemen memori yang sangat baik dan kernel teroptimasi untuk performa komputasi tinggi. Pemilihan Python versi 3.11 didasarkan pada stabilitas dan dukungannya terhadap pustaka \textit{deep learning} terkemuka seperti TensorFlow dan Keras. Pustaka TensorFlow bertindak sebagai mesin komputasi utama untuk mendefinisikan, melatih, dan mengevaluasi arsitektur MobileNetV2 secara efisien.
+
+Selain itu, pustaka OpenCV digunakan untuk melakukan operasi pra-pemrosesan citra digital seperti pembacaan frame kamera, konversi ruang warna, dan deteksi objek. Untuk antarmuka pengguna dan logika \textit{backend} sistem presensi, \textit{framework} web Flask digunakan karena sifatnya yang ringan (\textit{micro-framework}) namun sangat fleksibel untuk diintegrasikan dengan model \textit{deep learning} dan basis data MySQL. Manajemen pustaka juga didukung oleh NumPy untuk operasi array multidimensi serta Scikit-learn untuk perhitungan metrik evaluasi model.
+
 \section{Tahapan Penelitian}
+
+Tahapan penelitian mendefinisikan alur sistematis yang dilalui dalam menyelesaikan permasalahan presensi mahasiswa di kelas. Dengan mengikuti tahapan yang terstruktur, proses pengembangan model kecerdasan buatan dan sistem web dapat berjalan secara selaras dan terdokumentasi dengan baik. Metodologi yang komprehensif ini dirancang untuk memastikan bahwa produk akhir presensi otomatis memiliki tingkat akurasi dan keandalan yang tinggi.
+
+Secara umum, tahapan penelitian ini dibagi menjadi beberapa fase krusial, dimulai dari pengumpulan data wajah mahasiswa yang representatif, dilanjutkan dengan proses pra-pemrosesan citra untuk menghasilkan masukan model yang bersih. Setelah itu, fase pemodelan melibatkan konfigurasi \textit{transfer learning} pada arsitektur MobileNetV2, diikuti dengan implementasi \textit{backend} sistem menggunakan Flask. Proses diakhiri dengan pengujian fungsionalitas dan metrik performa untuk memvalidasi kelayakan sistem sebelum digunakan.
+
+Integrasi antartahap ini digambarkan secara visual dalam alur CRISP-DM yang diadaptasi khusus untuk pemrosesan data biometrik. Setiap tahapan memiliki kriteria keberhasilan yang harus dipenuhi sebelum melanjutkan ke tahapan berikutnya. Hal ini bertujuan untuk meminimalisasi kesalahan (\textit{error}) pada tahap akhir implementasi dan menjamin bahwa sistem presensi otomatis Universitas Gunadarma dapat diuji secara objektif sesuai rancangan awal.
 
 \subsection{Pengumpulan Data}
 
-Pengumpulan data dilakukan dengan merekam wajah mahasiswa Program Studi
-Informatika menggunakan kamera \textit{webcam} resolusi 1080p. Setiap mahasiswa
-direkam dari beberapa sudut pandang dan ekspresi untuk mendapatkan variasi
-yang representatif. Total dataset yang dikumpulkan terdiri dari 500 citra wajah
-dari 50 mahasiswa, dengan masing-masing 10 sampel per individu.
+Pengumpulan data dilakukan dengan merekam wajah mahasiswa Program Studi Informatika menggunakan kamera \textit{webcam} resolusi 1080p. Setiap mahasiswa direkam dari beberapa sudut pandang dan ekspresi untuk mendapatkan variasi yang representatif. Total dataset yang dikumpulkan terdiri dari 500 citra wajah dari 50 mahasiswa, dengan masing-masing 10 sampel per individu.
+
+Proses perekaman wajah dilakukan di dalam ruangan kelas dengan variasi pencahayaan alami dan buatan untuk mensimulasikan kondisi riil saat presensi berlangsung. Setiap mahasiswa diinstruksikan untuk melakukan sedikit gerakan kepala seperti menoleh ke kiri dan kanan, serta sedikit mendongak dan menunduk guna menangkap sudut kemiringan wajah. Variasi ekspresi seperti wajah netral, tersenyum, dan ekspresi serius juga direkam untuk memberikan keberagaman data latih model.
+
+Seluruh citra wajah yang berhasil diambil disimpan dalam format berkas gambar JPEG dengan struktur folder yang rapi, di mana setiap folder diberi nama sesuai NPM mahasiswa bersangkutan yang bertindak sebagai label unik kelas. Ukuran dataset sebanyak 500 gambar dinilai sangat memadai untuk skenario \textit{transfer learning}, karena model dasar telah memiliki pengetahuan dasar tentang bentuk wajah dari dataset skala besar. Ketersediaan sampel wajah yang beragam ini sangat penting untuk mencegah model mengalami \textit{overfitting}.
 
 \subsection{Pra-Pemrosesan Data (\textit{Preprocessing})}
 
 Tahapan pra-pemrosesan data meliputi beberapa langkah sebagai berikut:
 
 \begin{enumerate}
-	\item Deteksi dan \textit{cropping} area wajah menggunakan \textit{Haar Cascade
-		Classifier} yang tersedia di OpenCV.
-	\item \textit{Resizing} citra wajah ke ukuran standar $224 \times 224$ piksel
-	sesuai input yang dibutuhkan \textit{MobileNetV2}.
-	\item Normalisasi nilai piksel ke rentang $[0, 1]$ dengan membagi seluruh
-	nilai piksel dengan 255.
-	\item Augmentasi data menggunakan teknik rotasi ($\pm15°$), \textit{flipping}
-	horizontal, dan \textit{brightness adjustment} untuk memperluas variasi dataset.
-	\item Pembagian dataset menjadi 80\% data latih, 10\% data validasi, dan
-	10\% data uji.
+	\item Deteksi dan \textit{cropping} area wajah menggunakan \textit{Haar Cascade Classifier} yang tersedia di OpenCV.
+	\item \textit{Resizing} citra wajah ke ukuran standar $224 \times 224$ piksel sesuai input yang dibutuhkan \textit{MobileNetV2}.
+	\item Normalisasi nilai piksel ke rentang $[0, 1]$ dengan membagi seluruh nilai piksel dengan 255.
+	\item Augmentasi data menggunakan teknik rotasi ($\pm15^\circ$), \textit{flipping} horizontal, dan \textit{brightness adjustment} untuk memperluas variasi dataset.
+	\item Pembagian dataset menjadi 80\% data latih, 10\% data validasi, dan 10\% data uji.
 \end{enumerate}
+
+Langkah-langkah tersebut sangat penting untuk meningkatkan kualitas data latih model sebelum dimasukkan ke dalam arsitektur \textit{MobileNetV2}. Deteksi dan pemotongan area wajah memastikan model hanya mempelajari fitur wajah yang relevan dan mengabaikan latar belakang yang dapat mengacaukan model. Normalisasi nilai piksel ke rentang $[0,1]$ membantu proses konvergensi gradient selama proses backpropagation berjalan lebih stabil.
+
+Augmentasi data seperti rotasi kemiringan kepala ($\pm15^\circ$) dan flipping horizontal bertujuan untuk mensimulasikan berbagai kemungkinan orientasi wajah mahasiswa di depan kamera kelas. Dengan memperbanyak variasi sintetis ini, model CNN akan memiliki ketahanan yang lebih baik (\textit{robustness}) terhadap perubahan sudut pandang riil. Terakhir, pembagian dataset menjadi data latih, validasi, dan uji dilakukan secara ketat untuk menjamin penilaian performa model yang tidak bias.
 
 \subsection{Pengembangan Model CNN}
 
-Pengembangan model CNN menggunakan arsitektur \textit{MobileNetV2} dengan pendekatan
-\textit{transfer learning}. Bobot awal model diinisialisasi dari model \textit{pre-trained}
-pada dataset \textit{ImageNet}. Lapisan \textit{classifier} kustom ditambahkan pada
-bagian atas model dengan konfigurasi sebagai berikut:
+Pengembangan model CNN menggunakan arsitektur \textit{MobileNetV2} dengan pendekatan \textit{transfer learning}. Bobot awal model diinisialisasi dari model \textit{pre-trained} pada dataset \textit{ImageNet}. Lapisan \textit{classifier} kustom ditambahkan pada bagian atas model dengan konfigurasi sebagai berikut:
 
 \begin{enumerate}
 	\item \textit{Global Average Pooling} layer
 	\item \textit{Dense} layer dengan 256 neuron dan aktivasi \textit{ReLU}
 	\item \textit{Dropout} layer dengan \textit{rate} 0.3
-	\item \textit{Dense} output layer dengan 50 neuron (sesuai jumlah kelas)
-	dan aktivasi \textit{Softmax}
+	\item \textit{Dense} output layer dengan 50 neuron (sesuai jumlah kelas) dan aktivasi \textit{Softmax}
 \end{enumerate}
 
 Pelatihan model dilakukan dengan parameter:
@@ -133,18 +146,20 @@ Pelatihan model dilakukan dengan parameter:
 	\item \textit{Epochs}: 50 (dengan \textit{early stopping})
 \end{itemize}
 
+Penambahan lapisan \textit{Global Average Pooling} (GAP) bertujuan untuk mengurangi dimensi spasial dari peta fitur keluaran \textit{MobileNetV2} tanpa menambah parameter yang dapat memicu \textit{overfitting}. Lapisan \textit{Dense} dengan 256 neuron bertindak sebagai pengekstraksi fitur abstrak representasi wajah, sedangkan lapisan \textit{Dropout} dengan tingkat retensi 30\% secara acak menonaktifkan neuron selama pelatihan untuk meningkatkan kemampuan generalisasi model pada wajah baru. Lapisan keluaran berskala \textit{Softmax} akan menghasilkan distribusi probabilitas identitas mahasiswa dari 50 kelas terdaftar.
+
 \subsection{Implementasi Sistem}
 
-Sistem presensi diimplementasikan sebagai aplikasi web menggunakan \textit{framework}
-Flask dengan arsitektur \textit{Model-View-Controller} (MVC). Alur kerja sistem secara
-umum dimulai dari kamera menangkap citra wajah secara \textit{real-time}, kemudian
-citra diproses oleh model CNN untuk mengidentifikasi mahasiswa, dan hasil identifikasi
-dicatat secara otomatis ke basis data MySQL.
+Sistem presensi diimplementasikan sebagai aplikasi web menggunakan \textit{framework} Flask dengan arsitektur \textit{Model-View-Controller} (MVC). Alur kerja sistem secara umum dimulai dari kamera menangkap citra wajah secara \textit{real-time}, kemudian citra diproses oleh model CNN untuk mengidentifikasi mahasiswa, dan hasil identifikasi dicatat secara otomatis ke basis data MySQL.
+
+Arsitektur MVC pada Flask memisahkan logika data presensi (Model), antarmuka web HTML/CSS (View), dan logika pemrosesan pengenalan wajah (Controller). Halaman utama sistem presensi menampilkan umpan video langsung (\textit{live stream feed}) dari kamera kelas menggunakan protokol streaming \textit{multipart}. Logika deteksi wajah Haar Cascade bekerja secara paralel pada \textit{backend} untuk memotong wajah mahasiswa dari frame video sebelum diteruskan ke model \textit{MobileNetV2} untuk diprediksi kelasnya.
+
+Setelah model berhasil mengidentifikasi wajah mahasiswa dengan tingkat kepercayaan (\textit{confidence score}) di atas ambang batas 85\%, sistem akan melakukan pencarian data mahasiswa pada tabel MySQL. Jika NPM mahasiswa tersebut cocok, sistem akan mencatat waktu kehadiran (\textit{timestamp}), nama mahasiswa, dan status kehadiran secara otomatis ke dalam tabel presensi harian. Mekanisme ini juga dilengkapi dengan pencegahan presensi ganda (\textit{double presence}) untuk memastikan mahasiswa hanya terdaftar satu kali dalam sesi perkuliahan yang sama.
 
 \subsection{Pengujian Sistem}
 
-Pengujian dilakukan dalam dua tahap. Pertama, pengujian model menggunakan metrik
-evaluasi yang meliputi akurasi (\textit{accuracy}), presisi (\textit{precision}),
-\textit{recall}, dan \textit{F1-score}. Kedua, pengujian sistem secara keseluruhan
-menggunakan metode \textit{black box testing} untuk memastikan setiap fungsi berjalan
-sesuai spesifikasi yang telah ditetapkan.
+Pengujian dilakukan dalam dua tahap. Pertama, pengujian model menggunakan metrik evaluasi yang meliputi akurasi (\textit{accuracy}), presisi (\textit{precision}), \textit{recall}, dan \textit{F1-score}. Kedua, pengujian sistem secara keseluruhan menggunakan metode \textit{black box testing} untuk memastikan setiap fungsi berjalan sesuai spesifikasi yang telah ditetapkan.
+
+Pengujian metrik evaluasi model CNN memanfaatkan data uji (\textit{test set}) yang belum pernah dilihat oleh model selama proses pelatihan untuk mendapatkan penilaian kemampuan generalisasi model secara objektif. Metrik akurasi akan mengukur rasio prediksi wajah yang benar dari keseluruhan data uji, sementara presisi dan \textit{recall} sangat penting untuk meminimalkan tingkat kesalahan klasifikasi (\textit{false positives} dan \textit{false negatives}). \textit{F1-score} kemudian dihitung sebagai rata-rata harmonis dari presisi dan \textit{recall} untuk memberikan gambaran performa model secara menyeluruh.
+
+Tahap kedua berupa pengujian fungsionalitas sistem berbasis web menggunakan metode \textit{Black Box Testing}. Pengujian ini berfokus pada validasi semua fungsi penting dari perspektif pengguna akhir, seperti keberhasilan proses login dosen, kelancaran pemuatan video streaming, keakuratan pencatatan otomatis ke basis data MySQL saat wajah terdeteksi, serta ketepatan ekspor laporan presensi kelas ke format file Excel atau PDF. Seluruh skenario pengujian dirancang untuk memastikan bahwa sistem presensi otomatis Universitas Gunadarma bebas dari bug kritis dan siap untuk dioperasikan.

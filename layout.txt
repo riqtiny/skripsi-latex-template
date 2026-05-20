@@ -1,0 +1,187 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title></title>
+<meta name="Subject" content=""/>
+<meta name="Keywords" content=""/>
+<meta name="Author" content=""/>
+<meta name="Creator" content="LaTeX with hyperref"/>
+<meta name="Producer" content="pdfTeX-1.40.29"/>
+<meta name="CreationDate" content="2026-05-20T19:56:36+07"/>
+<meta name="ModDate" content="2026-05-20T19:56:36+07"/>
+</head>
+<body>
+<doc>
+  <page width="595.276000" height="841.890000">
+    <flow>
+      <block xMin="216.416000" yMin="115.717087" xMax="407.708705" yMax="128.256069">
+        <line xMin="216.416000" yMin="115.717087" xMax="407.708705" yMax="128.256069">
+          <word xMin="216.416000" yMin="115.717087" xMax="310.479289" yMax="128.256069">UNIVERSITAS</word>
+          <word xMin="313.966214" yMin="115.717087" xMax="407.708705" yMax="128.256069">GUNADARMA</word>
+        </line>
+      </block>
+      <block xMin="194.749000" yMin="140.161087" xMax="428.875092" yMax="152.700069">
+        <line xMin="194.749000" yMin="140.161087" xMax="428.875092" yMax="152.700069">
+          <word xMin="194.749000" yMin="140.161087" xMax="266.900452" yMax="152.700069">FAKULTAS</word>
+          <word xMin="270.387377" yMin="140.161087" xMax="357.197862" yMax="152.700069">TEKNOLOGI</word>
+          <word xMin="360.684787" yMin="140.161087" xMax="428.875092" yMax="152.700069">INDUSTRI</word>
+        </line>
+      </block>
+    </flow>
+    <flow>
+      <block xMin="129.892000" yMin="382.532087" xMax="493.731702" yMax="426.951069">
+        <line xMin="129.892000" yMin="382.532087" xMax="493.731702" yMax="395.071069">
+          <word xMin="129.892000" yMin="382.532087" xMax="239.451184" yMax="395.071069">IMPLEMENTASI</word>
+          <word xMin="242.938109" yMin="382.559982" xMax="361.423820" yMax="395.071069">CONVOLUTIONAL</word>
+          <word xMin="364.910745" yMin="382.559982" xMax="421.482616" yMax="395.071069">NEURAL</word>
+          <word xMin="424.969541" yMin="382.559982" xMax="493.731702" yMax="395.071069">NETWORK</word>
+        </line>
+        <line xMin="136.252000" yMin="398.472087" xMax="487.371400" yMax="411.011069">
+          <word xMin="136.252000" yMin="398.472087" xMax="186.617145" yMax="411.011069">UNTUK</word>
+          <word xMin="190.104070" yMin="398.472087" xMax="287.459016" yMax="411.011069">PENGENALAN</word>
+          <word xMin="290.945941" yMin="398.472087" xMax="340.767125" yMax="411.011069">WAJAH</word>
+          <word xMin="344.254050" yMin="398.472087" xMax="431.692181" yMax="411.011069">MAHASISWA</word>
+          <word xMin="435.179106" yMin="398.472087" xMax="487.371400" yMax="411.011069">DALAM</word>
+        </line>
+        <line xMin="210.573000" yMin="414.412087" xMax="413.051761" yMax="426.951069">
+          <word xMin="210.573000" yMin="414.412087" xMax="263.281358" yMax="426.951069">SISTEM</word>
+          <word xMin="266.768283" yMin="414.412087" xMax="334.972536" yMax="426.951069">PRESENSI</word>
+          <word xMin="338.459461" yMin="414.412087" xMax="413.051761" yMax="426.951069">OTOMATIS</word>
+        </line>
+      </block>
+    </flow>
+    <flow>
+      <block xMin="274.936000" yMin="464.248912" xMax="350.672192" yMax="474.996637">
+        <line xMin="274.936000" yMin="464.248912" xMax="350.672192" yMax="474.996637">
+          <word xMin="274.936000" yMin="464.248912" xMax="316.133619" yMax="474.996637">Disusun</word>
+          <word xMin="319.122419" yMin="464.248912" xMax="343.702310" yMax="474.996637">Oleh</word>
+          <word xMin="346.691110" yMin="464.248912" xMax="350.672192" yMax="474.996637">:</word>
+        </line>
+      </block>
+      <block xMin="155.881000" yMin="486.982374" xMax="184.430018" yMax="497.670323">
+        <line xMin="155.881000" yMin="486.982374" xMax="184.430018" yMax="497.670323">
+          <word xMin="155.881000" yMin="486.982374" xMax="184.430018" yMax="497.670323">Nama</word>
+        </line>
+      </block>
+    </flow>
+    <flow>
+      <block xMin="237.248091" yMin="486.982374" xMax="240.571637" yMax="497.670323">
+        <line xMin="237.248091" yMin="486.982374" xMax="240.571637" yMax="497.670323">
+          <word xMin="237.248091" yMin="486.982374" xMax="240.571637" yMax="497.670323">:</word>
+        </line>
+      </block>
+    </flow>
+    <flow>
+      <block xMin="252.526837" yMin="486.982374" xMax="423.115586" yMax="497.670323">
+        <line xMin="252.526837" yMin="486.982374" xMax="423.115586" yMax="497.670323">
+          <word xMin="252.526837" yMin="486.982374" xMax="284.411355" yMax="497.670323">Mikail</word>
+          <word xMin="287.400155" yMin="486.982374" xMax="319.942210" yMax="497.670323">Thoriq</word>
+          <word xMin="322.931010" yMin="486.982374" xMax="380.698536" yMax="497.670323">Kariemshah</word>
+          <word xMin="383.687336" yMin="486.982374" xMax="423.115586" yMax="497.670323">Banowo</word>
+        </line>
+      </block>
+    </flow>
+    <flow>
+      <block xMin="155.881000" yMin="507.097374" xMax="181.787918" yMax="517.785323">
+        <line xMin="155.881000" yMin="507.097374" xMax="181.787918" yMax="517.785323">
+          <word xMin="155.881000" yMin="507.097374" xMax="181.787918" yMax="517.785323">NPM</word>
+        </line>
+      </block>
+    </flow>
+    <flow>
+      <block xMin="237.248091" yMin="507.097374" xMax="240.571637" yMax="517.785323">
+        <line xMin="237.248091" yMin="507.097374" xMax="240.571637" yMax="517.785323">
+          <word xMin="237.248091" yMin="507.097374" xMax="240.571637" yMax="517.785323">:</word>
+        </line>
+      </block>
+    </flow>
+    <flow>
+      <block xMin="252.526837" yMin="507.097374" xMax="300.347637" yMax="517.785323">
+        <line xMin="252.526837" yMin="507.097374" xMax="300.347637" yMax="517.785323">
+          <word xMin="252.526837" yMin="507.097374" xMax="300.347637" yMax="517.785323">50422881</word>
+        </line>
+      </block>
+    </flow>
+    <flow>
+      <block xMin="155.881000" yMin="527.212374" xMax="225.292891" yMax="537.900323">
+        <line xMin="155.881000" yMin="527.212374" xMax="225.292891" yMax="537.900323">
+          <word xMin="155.881000" yMin="527.212374" xMax="197.054709" yMax="537.900323">Program</word>
+          <word xMin="200.043509" yMin="527.212374" xMax="225.292891" yMax="537.900323">Studi</word>
+        </line>
+      </block>
+    </flow>
+    <flow>
+      <block xMin="237.248091" yMin="527.212374" xMax="240.571637" yMax="537.900323">
+        <line xMin="237.248091" yMin="527.212374" xMax="240.571637" yMax="537.900323">
+          <word xMin="237.248091" yMin="527.212374" xMax="240.571637" yMax="537.900323">:</word>
+        </line>
+      </block>
+    </flow>
+    <flow>
+      <block xMin="252.526837" yMin="527.212374" xMax="308.967336" yMax="537.900323">
+        <line xMin="252.526837" yMin="527.212374" xMax="308.967336" yMax="537.900323">
+          <word xMin="252.526837" yMin="527.212374" xMax="308.967336" yMax="537.900323">Informatika</word>
+        </line>
+      </block>
+    </flow>
+    <flow>
+      <block xMin="155.881000" yMin="547.327374" xMax="216.995982" yMax="558.015323">
+        <line xMin="155.881000" yMin="547.327374" xMax="216.995982" yMax="558.015323">
+          <word xMin="155.881000" yMin="547.327374" xMax="216.995982" yMax="558.015323">Pembimbing</word>
+        </line>
+      </block>
+    </flow>
+    <flow>
+      <block xMin="237.248091" yMin="547.327374" xMax="240.571637" yMax="558.015323">
+        <line xMin="237.248091" yMin="547.327374" xMax="240.571637" yMax="558.015323">
+          <word xMin="237.248091" yMin="547.327374" xMax="240.571637" yMax="558.015323">:</word>
+        </line>
+      </block>
+    </flow>
+    <flow>
+      <block xMin="252.526837" yMin="547.327374" xMax="467.744347" yMax="558.015323">
+        <line xMin="252.526837" yMin="547.327374" xMax="467.744347" yMax="558.015323">
+          <word xMin="252.526837" yMin="547.327374" xMax="276.102491" yMax="558.015323">Prof.</word>
+          <word xMin="279.808603" yMin="547.327374" xMax="294.752603" yMax="558.015323">Dr.</word>
+          <word xMin="298.458715" yMin="547.327374" xMax="327.007733" yMax="558.015323">Nama</word>
+          <word xMin="329.996533" yMin="547.327374" xMax="394.100315" yMax="558.015323">Pembimbing,</word>
+          <word xMin="397.089115" yMin="547.327374" xMax="436.194574" yMax="558.015323">S.Kom.,</word>
+          <word xMin="439.183374" yMin="547.327374" xMax="467.744347" yMax="558.015323">M.Sc.</word>
+        </line>
+      </block>
+    </flow>
+    <flow>
+      <block xMin="197.670000" yMin="594.274374" xMax="426.755542" yMax="618.910323">
+        <line xMin="205.232000" yMin="594.274374" xMax="418.393216" yMax="604.962323">
+          <word xMin="205.232000" yMin="594.274374" xMax="249.059763" yMax="604.962323">Diajukan</word>
+          <word xMin="252.048563" yMin="594.274374" xMax="277.943526" yMax="604.962323">Guna</word>
+          <word xMin="280.932326" yMin="594.274374" xMax="338.042317" yMax="604.962323">Melengkapi</word>
+          <word xMin="341.031117" yMin="594.274374" xMax="384.858880" yMax="604.962323">Sebagian</word>
+          <word xMin="387.847680" yMin="594.274374" xMax="418.393216" yMax="604.962323">Syarat</word>
+        </line>
+        <line xMin="197.670000" yMin="608.222374" xMax="426.755542" yMax="618.910323">
+          <word xMin="197.670000" yMin="608.222374" xMax="229.542563" yMax="618.910323">Dalam</word>
+          <word xMin="232.531363" yMin="608.222374" xMax="279.670717" yMax="618.910323">Mencapai</word>
+          <word xMin="282.659517" yMin="608.222374" xMax="309.212016" yMax="618.910323">Gelar</word>
+          <word xMin="312.200816" yMin="608.222374" xMax="348.054461" yMax="618.910323">Sarjana</word>
+          <word xMin="351.043261" yMin="608.222374" xMax="378.934742" yMax="618.910323">Strata</word>
+          <word xMin="381.923542" yMin="608.222374" xMax="403.179888" yMax="618.910323">Satu</word>
+          <word xMin="406.168688" yMin="608.222374" xMax="426.755542" yMax="618.910323">(S1)</word>
+        </line>
+      </block>
+    </flow>
+    <flow>
+      <block xMin="279.299000" yMin="656.660087" xMax="344.476602" yMax="669.199069">
+        <line xMin="279.299000" yMin="656.660087" xMax="344.476602" yMax="669.199069">
+          <word xMin="279.299000" yMin="656.660087" xMax="344.476602" yMax="669.199069">JAKARTA</word>
+        </line>
+      </block>
+      <block xMin="297.863000" yMin="679.610087" xMax="325.758400" yMax="692.149069">
+        <line xMin="297.863000" yMin="679.610087" xMax="325.758400" yMax="692.149069">
+          <word xMin="297.863000" yMin="679.610087" xMax="325.758400" yMax="692.149069">2026</word>
+        </line>
+      </block>
+    </flow>
+  </page>
+</doc>
+</body>
+</html>

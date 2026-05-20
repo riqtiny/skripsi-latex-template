@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.4.19)  27 APR 2026 16:57
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.4.19)  20 MAY 2026 20:16
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -973,12 +973,21 @@ Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
 Package caption Info: End \AtBeginDocument code.
 Package hyperref Info: Link coloring ON on input line 35.
 Package biblatex Info: Trying to load language 'indonesian'...
-Package biblatex Info: ... file 'indonesian.lbx' not found.
+Package biblatex Info: ... file 'indonesian.lbx' found.
+ (./indonesian.lbx
+File: indonesian.lbx 2026/05/20 v1.0 local indonesian translation
+Package biblatex Info: Trying to load language 'english'...
+Package biblatex Info: ... file 'english.lbx' found.
 
+(/usr/share/texmf-dist/tex/latex/biblatex/lbx/english.lbx
+File: english.lbx 2025/07/10 v3.21 biblatex localization (PK/MW)
+)
+Package biblatex Info: Trying to load language 'english'...
+Package biblatex Info: ... file 'english.lbx' found.
 
-Package biblatex Warning: Language 'indonesian' not supported.
-(biblatex)                Using dummy definitions on input line 35.
-
+(/usr/share/texmf-dist/tex/latex/biblatex/lbx/english.lbx
+File: english.lbx 2025/07/10 v3.21 biblatex localization (PK/MW)
+))
 Package biblatex Info: Input encoding 'utf8' detected.
 Package biblatex Info: Automatic encoding selection.
 (biblatex)             Assuming data encoding 'utf8'.
@@ -986,7 +995,7 @@ Package biblatex Info: Automatic encoding selection.
 
 Package biblatex Info: Trying to load bibliographic data...
 Package biblatex Info: ... file 'main.bbl' found.
-(./main.bbl)
+ (./main.bbl)
 Package biblatex Info: Reference section=0 on input line 35.
 Package biblatex Info: Reference segment=0 on input line 35.
 \c@lstlisting=\count481
@@ -1007,10 +1016,17 @@ Package microtype Info: Patching command `\showhyphens'.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
- (/usr/share/texmf-dist/tex/latex/microtype/mt-ptm.cfg
+
+(/usr/share/texmf-dist/tex/latex/microtype/mt-ptm.cfg
 File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
 )
 (./frontmatter/halaman_judul.tex
+<images/logo_gunadarma.jpg, id=4, 226.8475pt x 224.84pt>
+File: images/logo_gunadarma.jpg Graphic file (type jpg)
+<use images/logo_gunadarma.jpg>
+Package pdftex.def Info: images/logo_gunadarma.jpg  used on input line 18.
+(pdftex.def)             Requested size: 170.71652pt x 169.20595pt.
+
 (/usr/share/texmf-dist/tex/latex/microtype/mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman 
 (RS)
@@ -1035,7 +1051,8 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 ) [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/fonts
-/enc/dvips/base/8r.enc}]) (./frontmatter/pernyataan_orisinalitas.tex)
+/enc/dvips/base/8r.enc} <./images/logo_gunadarma.jpg>]) (./frontmatter/pernyata
+an_orisinalitas.tex)
 (./frontmatter/lembar_pengesahan.tex [2
 
 ]) (./frontmatter/abstrak.tex [4
@@ -1048,10 +1065,33 @@ File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 ] [7
 
 ])
-(./frontmatter/daftar_gambar_tabel.tex [8] [9
+(./frontmatter/daftar_gambar_tabel.tex [8] (./main.toc [9
 
-]) [10]
-(./chapters/bab1_pendahuluan.tex
+])
+\tf@toc=\write4
+\openout4 = `main.toc'.
+
+ [10] (./main.lof)
+\tf@lof=\write5
+\openout5 = `main.lof'.
+
+
+[11
+
+] (./main.lot)
+\tf@lot=\write6
+\openout6 = `main.lot'.
+
+ [12
+
+]
+Overfull \hbox (38.08592pt too wide) in paragraph at lines 63--68
+[] 
+ []
+
+) [13
+
+] (./chapters/bab1_pendahuluan.tex
 Bab 1.
 [1
 
@@ -1060,99 +1100,77 @@ Bab 1.
 Bab 2.
 [5
 
-] [6]
-Underfull \hbox (badness 2856) in paragraph at lines 117--117
+] [6] [7] [8] [9] [10]
+Underfull \hbox (badness 2856) in paragraph at lines 103--103
 []|\T1/ptm/b/n/12 (+20) Penulis & Ta-
  []
 
 
-Underfull \hbox (badness 7203) in paragraph at lines 117--117
-[]|\T1/ptm/m/n/12 (+20) Chen, Li dan
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 117--117
+Underfull \hbox (badness 10000) in paragraph at lines 103--103
 []|\T1/ptm/m/it/12 (+20) Eigenface \T1/ptm/m/n/12 (+20) +
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 117--117
+Underfull \hbox (badness 10000) in paragraph at lines 103--103
 []|\T1/ptm/m/n/12 (+20) Penelitian ini
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 117--117
+Underfull \hbox (badness 10000) in paragraph at lines 103--103
 \T1/ptm/m/n/12 (+20) meng-gu-nak-an
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 117--117
+Underfull \hbox (badness 10000) in paragraph at lines 103--103
 []|\T1/ptm/m/n/12 (+20) Penelitian ini
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 117--117
+Underfull \hbox (badness 10000) in paragraph at lines 103--103
 \T1/ptm/m/n/12 (+20) meng-gu-nak-an
  []
 
 
-Underfull \hbox (badness 2103) in paragraph at lines 117--117
+Underfull \hbox (badness 2103) in paragraph at lines 103--103
 []|\T1/ptm/m/n/12 (+20) Firdaus, Rahm-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 117--117
+Underfull \hbox (badness 10000) in paragraph at lines 103--103
 []|\T1/ptm/m/n/12 (+20) Penelitian ini
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 117--117
+Underfull \hbox (badness 10000) in paragraph at lines 103--103
 \T1/ptm/m/n/12 (+20) meng-in-te-gra-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 117--117
+Underfull \hbox (badness 10000) in paragraph at lines 103--103
 \T1/ptm/m/n/12 (+20) sik-an sis-tem
  []
 
-[7]) (./chapters/bab3_metode_penelitian.tex [8]
+[11]) (./chapters/bab3_metode_penelitian.tex [12]
 Bab 3.
-[9
+[13
 
-] [10]
-
-LaTeX Warning: Command \textdegree invalid in math mode on input line 107.
-
+] [14] [15] [16] [17] [18] [19]
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
-07.
+43.
+
 (/usr/share/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
-)
-
-LaTeX Warning: Command \textdegree invalid in math mode on input line 107.
-
-Missing character: There is no ° in font cmr12!
-[11]) (./chapters/bab4_hasil_pembahasan.tex [12] [13]
+) [20])
+(./chapters/bab4_hasil_pembahasan.tex [21] [22]
 Bab 4.
-[14
+[23
 
-] [15] [16]) (./chapters/bab5_penutup.tex [17] [18]
+] [24] [25] [26] [27] [28]) (./chapters/bab5_penutup.tex [29]
 Bab 5.
-[19
+[30
 
-]) (./backmatter/daftar_pustaka.tex [20]
-
-LaTeX Warning: Empty bibliography on input line 19.
-
-) (./backmatter/lampiran.tex [21
-
-]
-(/usr/share/texmf-dist/tex/latex/listings/lstlang1.sty
-File: lstlang1.sty 2025/11/14 1.11b listings language file
-)
-Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 38.
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 38
+]) (./backmatter/daftar_pustaka.tex [31]
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 21
 .
 
 (/usr/share/texmf-dist/tex/latex/psnfss/t1pcr.fd
@@ -1162,22 +1180,31 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `pcr' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
+ [32
+
+] [33])
+(./backmatter/lampiran.tex [34]
+(/usr/share/texmf-dist/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+)
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
+nput line 39.
 LaTeX Font Info:    Font shape `T1/pcr/m/it' in size <8> not available
-(Font)              Font shape `T1/pcr/m/sl' tried instead on input line 50.
+(Font)              Font shape `T1/pcr/m/sl' tried instead on input line 51.
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.99 		def 
-           detect_face(frame, face_cascade): [1
+l.100 		def 
+            detect_face(frame, face_cascade): [1
 
 ]
 pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has 
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.121 \clearpage
+l.122 \clearpage
                  [2])
 pdfTeX warning (ext4): destination with the same identifier (name{page.3}) has 
 been already used, duplicate ignored
@@ -1196,13 +1223,13 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 26631 strings out of 468391
- 447615 string characters out of 5444093
- 1561490 words of memory out of 5000000
- 54628 multiletter control sequences out of 15000+600000
- 670403 words of font info for 247 fonts, out of 8000000 for 9000
+ 27912 strings out of 468391
+ 472417 string characters out of 5444093
+ 1607085 words of memory out of 5000000
+ 55764 multiletter control sequences out of 15000+600000
+ 681442 words of font info for 315 fonts, out of 8000000 for 9000
  600 hyphenation exceptions out of 8191
- 80i,12n,82p,1197b,2272s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 80i,12n,82p,1197b,2367s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/
 texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texmf-dist/fon
 ts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texmf-dist/fonts/type1/public
@@ -1214,10 +1241,10 @@ ier/ucrr8a.pfb></usr/share/texmf-dist/fonts/type1/urw/courier/ucrro8a.pfb></usr
 /share/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texmf-dist/fonts
 /type1/urw/times/utmbi8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmr8
 a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (33 pages, 219060 bytes).
+Output written on main.pdf (49 pages, 277952 bytes).
 PDF statistics:
- 577 PDF objects out of 1000 (max. 8388607)
- 508 compressed objects within 6 object streams
- 223 named destinations out of 1000 (max. 500000)
- 36633 words of extra memory for PDF output out of 42996 (max. 10000000)
+ 770 PDF objects out of 1000 (max. 8388607)
+ 677 compressed objects within 7 object streams
+ 251 named destinations out of 1000 (max. 500000)
+ 40750 words of extra memory for PDF output out of 42996 (max. 10000000)
 

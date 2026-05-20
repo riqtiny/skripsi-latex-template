@@ -2374,6 +2374,29 @@
     <bcf:datasource type="file" datatype="bibtex" glob="false">references/pustaka.bib</bcf:datasource>
   </bcf:bibdata>
   <bcf:section number="0">
+    <bcf:citekey order="1" intorder="1">szeliski2022</bcf:citekey>
+    <bcf:citekey order="2" intorder="1">voulodimos2018</bcf:citekey>
+    <bcf:citekey order="3" intorder="1">lecun2015</bcf:citekey>
+    <bcf:citekey order="4" intorder="1">zhang2023</bcf:citekey>
+    <bcf:citekey order="5" intorder="1">chen2022</bcf:citekey>
+    <bcf:citekey order="6" intorder="1">goodfellow2016</bcf:citekey>
+    <bcf:citekey order="7" intorder="1">sandler2018</bcf:citekey>
+    <bcf:citekey order="8" intorder="1">howard2017</bcf:citekey>
+    <bcf:citekey order="9" intorder="1">chollet2017</bcf:citekey>
+    <bcf:citekey order="10" intorder="1">kumar2022</bcf:citekey>
+    <bcf:citekey order="11" intorder="1">schroff2015</bcf:citekey>
+    <bcf:citekey order="12" intorder="1">deng2019</bcf:citekey>
+    <bcf:citekey order="13" intorder="1">pan2020</bcf:citekey>
+    <bcf:citekey order="20" intorder="1">chen2022</bcf:citekey>
+    <bcf:citekey order="21" intorder="1">sari2022</bcf:citekey>
+    <bcf:citekey order="22" intorder="1">firdaus2023</bcf:citekey>
+    <bcf:citekey order="23" intorder="1">chen2022</bcf:citekey>
+    <bcf:citekey order="24" intorder="1">sari2022</bcf:citekey>
+    <bcf:citekey order="25" intorder="1">chen2022</bcf:citekey>
+    <bcf:citekey order="26" intorder="1">sari2022</bcf:citekey>
+    <bcf:citekey order="27" intorder="1">firdaus2023</bcf:citekey>
+    <bcf:citekey order="28" intorder="1">sandler2018</bcf:citekey>
+    <bcf:citekey order="29" intorder="1" nocite="1">*</bcf:citekey>
   </bcf:section>
   <!-- SORTING TEMPLATES -->
   <bcf:sortingtemplate name="nyt">

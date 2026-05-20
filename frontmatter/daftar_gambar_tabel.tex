@@ -1,73 +1,68 @@
 % ============================================================
-% KATA PENGANTAR
-% Sesuai Pedoman: TNR 12pt, spasi 1.5
-% Judul: TNR 14pt, Bold, Kapital
-% Urutan: Rektor, Dekan, Kaprodi, Kepala BAAK, Pembimbing,
-%         Orang Tua, Teman-teman
+% DAFTAR ISI, DAFTAR GAMBAR, DAFTAR TABEL, DAFTAR LAMPIRAN
+% Sesuai Pedoman Universitas Gunadarma:
+% Judul: TNR 14pt, Bold, Kapital, Centered
+% Spasi isi daftar: 1 spasi (single), font TNR 12pt
 % ============================================================
 
 \clearpage
 \thispagestyle{awal}
 \pagestyle{awal}
 
+% Atur format judul tocloft
+\renewcommand{\cfttoctitlefont}{\hfill\bfseries\fontsize{14}{16}\selectfont}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\bfseries\fontsize{14}{16}\selectfont}
+\renewcommand{\cftafterloftitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\bfseries\fontsize{14}{16}\selectfont}
+\renewcommand{\cftafterlottitle}{\hfill}
+
+\renewcommand{\contentsname}{DAFTAR ISI}
+\renewcommand{\listfigurename}{DAFTAR GAMBAR}
+\renewcommand{\listtablename}{DAFTAR TABEL}
+
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{3\baselineskip}
+\setlength{\cftbeforeloftitleskip}{0pt}
+\setlength{\cftafterloftitleskip}{3\baselineskip}
+\setlength{\cftbeforelottitleskip}{0pt}
+\setlength{\cftafterlottitleskip}{3\baselineskip}
+
+% 1. Daftar Isi
+\begin{singlespace}
+	\tableofcontents
+\end{singlespace}
+
+\clearpage
+\thispagestyle{awal}
+
+% 2. Daftar Gambar
+\begin{singlespace}
+	\listoffigures
+\end{singlespace}
+
+\clearpage
+\thispagestyle{awal}
+
+% 3. Daftar Tabel
+\begin{singlespace}
+	\listoftables
+\end{singlespace}
+
+\clearpage
+\thispagestyle{awal}
+
+% 4. Daftar Lampiran
 \begin{center}
-	{\bfseries\fontsize{14}{16}\selectfont KATA PENGANTAR}
+	{\bfseries\fontsize{14}{16}\selectfont DAFTAR LAMPIRAN}
 \end{center}
+\vspace{3\baselineskip}
 
-\vspace{2\baselineskip}  % Jarak 2x1.5 spasi antara judul dan isi
-
-\setstretch{1.5}
-\fontsize{12}{14}\selectfont
-
-\justifying
-
-Dengan mengucapkan segala puji dan syukur atas kehadirat Allah SWT yang telah
-memberikan rahmat dan karunia-Nya sehingga penulis dapat menyelesaikan skripsi
-yang berjudul ``\JudulSkripsi''. Adapun tujuan dari skripsi ini adalah sebagai salah
-satu syarat untuk menyelesaikan Program Sarjana (S1) Program Studi \ProdiNama,
-Universitas Gunadarma.
-
-Dalam kesempatan ini penulis ingin menyampaikan ucapan terima kasih atas
-dukungan dan bantuan yang penulis terima, sehingga dapat menyelesaikan penulisan
-ini, dan perkenankan penulis mengucapkan terima kasih kepada:
-
-\begin{enumerate}
-	\item Prof. Dr. E. S. Margianti, SE., MM., selaku Rektor Universitas Gunadarma.
-	
-	\item Prof. Dr. Ing. Adang Suhendra, SSi., S.Kom., MSc., selaku Dekan
-	Fakultas Teknologi Industri Universitas Gunadarma.
-	
-	\item Prof. Dr. Lintang Yuniar Banowosari, S.Kom., MSc., selaku Ketua Program
-	Studi Informatika Universitas Gunadarma.
-	
-	\item Bapak Dr. Edi Sukirman, SSi., MM., M.I.Kom., selaku Kepala Bagian Sidang
-	Ujian Universitas Gunadarma.
-	
-	\item \NamaPembimbing, selaku dosen pembimbing yang telah memberikan banyak
-	masukan, arahan, serta bimbingan kepada penulis mulai dari awal sampai
-	selesainya skripsi ini.
-	
-	\item Kedua orang tua tercinta yang selalu mendukung dan terus memberikan
-	motivasi, doa, dan semangat kepada penulis dalam menyelesaikan skripsi ini.
-	
-	\item Seluruh rekan seperjuangan di Universitas Gunadarma yang telah banyak
-	membantu dan memberikan dukungan kepada penulis.
-	
-	\item Semua pihak yang tidak dapat disebutkan satu persatu yang telah membantu
-	penyelesaian skripsi ini, penulis ucapkan terima kasih atas segala bantuan
-	dan sarannya.
-\end{enumerate}
-
-Karena keterbatasan ilmu dan pengalaman yang dimiliki, penulis mengharapkan
-kritik dan saran yang membangun dari pembaca tulisan ini. Penulis juga berharap
-penulisan ini dapat bermanfaat dan menambah wawasan pembaca, serta mendorong
-munculnya inovasi-inovasi baru.
-
-Semoga apa yang ada pada penulisan ini dapat bermanfaat bagi kita semua. Aamiin.
-
-\vspace{2cm}
-
-\begin{flushright}
-	Jakarta, \TanggalPembuatan\\[3cm]
-	(\NamaMahasiswa)
-\end{flushright}
+\begin{singlespace}
+	\fontsize{12}{14}\selectfont
+	\noindent
+	\begin{tabular}{llp{12cm}}
+		Lampiran 1 & : & \textit{Listing} Program Model CNN dengan MobileNetV2 \\
+		Lampiran 2 & : & \textit{Output} Training dan Evaluasi Model CNN \\
+	\end{tabular}
+\end{singlespace}

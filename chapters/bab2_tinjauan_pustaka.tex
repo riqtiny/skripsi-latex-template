@@ -7,88 +7,74 @@
 
 \chapter{TINJAUAN PUSTAKA}
 
+Tinjauan pustaka merupakan fondasi teoritis yang sangat krusial dalam mendasari pengembangan sistem presensi otomatis berbasis pengenalan wajah mahasiswa. Melalui pemahaman mendalam tentang teori-teori dasar, arsitektur jaringan saraf, dan metodologi yang telah dikembangkan sebelumnya, penelitian ini dapat diposisikan secara tepat dalam lanskap perkembangan teknologi informasi saat ini. Teori-teori yang dibahas dalam bab ini mencakup konsep dasar penglihatan komputer (\textit{computer vision}), arsitektur jaringan saraf konvolusional (\textit{convolutional neural network}), model teroptimasi MobileNetV2, teknik pembelajaran transfer (\textit{transfer learning}), serta mekanisme dasar pengenalan wajah.
+
+Perkembangan teknologi kecerdasan buatan (\textit{artificial intelligence}), khususnya dalam domain pembelajaran mendalam (\textit{deep learning}), telah merevolusi berbagai aspek kehidupan manusia, termasuk sistem manajemen kehadiran. Sistem presensi konvensional yang mengandalkan pencatatan manual atau kartu identitas fisik kini mulai bergeser ke arah sistem biometrik yang lebih aman, efisien, dan objektif. Pengenalan wajah menjadi salah satu modalitas biometrik yang paling diminati karena sifatnya yang nirsentuh (\textit{contactless}) dan kenyamanan pengguna yang tinggi selama proses interaksi berlangsung.
+
+Selain landasan teori dasar, bab ini juga menyajikan tinjauan terhadap berbagai penelitian terdahulu yang relevan. Analisis komparatif terhadap metode-metode klasik seperti \textit{Eigenface} dan \textit{Local Binary Pattern} dibandingkan dengan pendekatan berbasis pembelajaran mendalam akan dipaparkan secara mendalam. Tinjauan literatur ini sangat penting untuk mengidentifikasi kesenjangan penelitian (\textit{research gaps}) yang ada, sehingga dapat dirumuskan solusi yang lebih optimal, praktis, dan memiliki efisiensi komputasi yang tinggi untuk diterapkan di lingkungan Universitas Gunadarma.
+
 \section{\textit{Computer Vision}}
 
-\textit{Computer vision} merupakan bidang ilmu komputer yang berfokus pada
-pengembangan sistem komputer untuk dapat menginterpretasikan dan memahami
-informasi visual dari dunia nyata, seperti gambar dan video digital. Tujuan utama
-\textit{computer vision} adalah memungkinkan komputer untuk melakukan tugas-tugas
-visual yang biasanya dilakukan oleh sistem penglihatan manusia, seperti pengenalan
-objek, segmentasi citra, deteksi wajah, dan pelacakan gerakan (Szeliski, 2022).
+\textit{Computer vision} merupakan bidang ilmu komputer yang berfokus pada pengembangan sistem komputer untuk dapat menginterpretasikan dan memahami informasi visual dari dunia nyata, seperti gambar dan video digital. Tujuan utama \textit{computer vision} adalah memungkinkan komputer untuk melakukan tugas-tugas visual yang biasanya dilakukan oleh sistem penglihatan manusia, seperti pengenalan objek, segmentasi citra, deteksi wajah, dan pelacakan gerakan \parencite{szeliski2022}.
 
-Dalam konteks akademik dan industri, \textit{computer vision} telah diaplikasikan
-dalam berbagai domain, mulai dari sistem keamanan berbasis pengawasan otomatis,
-diagnosis medis melalui analisis citra radiologi, kendaraan otonom, hingga sistem
-kontrol kualitas pada lini produksi manufaktur. Perkembangan pesat \textit{deep
-	learning} dalam satu dekade terakhir telah mendorong kemajuan signifikan dalam
-kemampuan \textit{computer vision} modern (Voulodimos \textit{et al}., 2018).
+Dalam konteks akademik dan industri, \textit{computer vision} telah diaplikasikan dalam berbagai domain, mulai dari sistem keamanan berbasis pengawasan otomatis, diagnosis medis melalui analisis citra radiologi, kendaraan otonom, hingga sistem kontrol kualitas pada lini produksi manufaktur. Perkembangan pesat \textit{deep learning} dalam satu dekade terakhir telah mendorong kemajuan signifikan dalam kemampuan \textit{computer vision} modern \parencite{voulodimos2018}.
+
+Secara fungsional, sistem \textit{computer vision} modern bekerja dengan meniru cara kerja korteks visual manusia. Proses ini dimulai dari penangkapan sinyal cahaya oleh sensor kamera, konversi sinyal analog menjadi representasi digital, hingga ekstraksi fitur semantik tingkat tinggi menggunakan model matematika. Integrasi antara \textit{computer vision} dengan perangkat keras komputasi berkinerja tinggi seperti Unit Pemroses Grafis (GPU) telah memungkinkan pemrosesan citra secara \textit{real-time} dengan tingkat presisi yang sangat tinggi.
 
 \section{\textit{Convolutional Neural Network} (CNN)}
 
-\textit{Convolutional Neural Network} (CNN) merupakan kelas dari jaringan saraf tiruan
-(\textit{artificial neural network}) yang dirancang secara khusus untuk memproses
-data yang memiliki struktur grid, seperti citra digital. CNN pertama kali
-diperkenalkan oleh Lecun \textit{et al}. (1998) melalui arsitektur LeNet untuk
-pengenalan tulisan tangan, dan sejak saat itu telah berkembang menjadi fondasi utama
-sistem \textit{computer vision} modern.
+\textit{Convolutional Neural Network} (CNN) merupakan kelas dari jaringan saraf tiruan (\textit{artificial neural network}) yang dirancang secara khusus untuk memproses data yang memiliki struktur grid, seperti citra digital. CNN pertama kali diperkenalkan oleh \textcite{lecun2015} sebagai fondasi utama sistem pembelajaran mendalam modern yang terinspirasi oleh struktur korteks visual mamalia.
 
-Arsitektur CNN secara umum terdiri atas beberapa lapisan utama yang bekerja
-secara hierarkis dalam mengekstrak fitur dari citra input. Lapisan-lapisan tersebut
-meliputi lapisan konvolusi (\textit{convolutional layer}), lapisan \textit{pooling},
-lapisan normalisasi, dan lapisan \textit{fully connected} (Zhang \textit{et al}., 2023).
+Arsitektur CNN secara umum terdiri atas beberapa lapisan utama yang bekerja secara hierarkis dalam mengekstrak fitur dari citra input. Lapisan-lapisan tersebut meliputi lapisan konvolusi (\textit{convolutional layer}), lapisan \textit{pooling}, lapisan normalisasi, dan lapisan \textit{fully connected} \parencite{zhang2023}. Setiap lapisan memiliki fungsi spesifik dalam mentransformasikan representasi piksel citra menjadi abstraksi fitur tingkat tinggi.
 
 \subsection{Lapisan Konvolusi (\textit{Convolutional Layer})}
 
-Lapisan konvolusi merupakan komponen inti dari CNN yang bertugas mengekstrak
-fitur-fitur lokal dari citra input menggunakan \textit{filter} atau \textit{kernel}
-berukuran kecil yang digeser (\textit{sliding}) secara sistematis di seluruh area citra.
-Operasi konvolusi dapat diformulasikan sebagai berikut:
+Lapisan konvolusi merupakan komponen inti dari CNN yang bertugas mengekstrak fitur-fitur lokal dari citra input menggunakan \textit{filter} atau \textit{kernel} berukuran kecil yang digeser (\textit{sliding}) secara sistematis di seluruh area citra. Operasi konvolusi dapat diformulasikan sebagai berikut:
 
 \begin{equation}
 	S(i,j) = (I * K)(i,j) = \sum_{m}\sum_{n} I(i+m, j+n) \cdot K(m,n)
 	\label{eq:konvolusi}
 \end{equation}
 
-di mana $I$ merupakan citra input, $K$ adalah \textit{kernel} konvolusi, dan $S(i,j)$
-adalah nilai piksel pada peta fitur (\textit{feature map}) hasil konvolusi (Chen
-\textit{et al}., 2022).
+di mana $I$ merupakan citra input, $K$ adalah \textit{kernel} konvolusi, dan $S(i,j)$ adalah nilai piksel pada peta fitur (\textit{feature map}) hasil konvolusi \parencite{chen2022}. Operasi matematika ini memungkinan ekstraksi karakteristik spasial seperti tepi, tekstur, dan bentuk unik objek.
+
+Hasil dari operasi konvolusi pada lapisan pertama biasanya merepresentasikan fitur-fitur dasar seperti garis, sudut, dan tepi dari objek dalam gambar. Seiring dengan bertambahnya kedalaman jaringan, lapisan konvolusi yang lebih dalam akan mampu mengekstrak fitur yang lebih kompleks dan abstrak, seperti bentuk wajah, tekstur kulit, hingga fitur spasial yang spesifik untuk pengenalan identitas individu.
 
 \subsection{Lapisan \textit{Pooling}}
 
-Lapisan \textit{pooling} berfungsi untuk mengurangi dimensi spasial dari \textit{feature
-	map} hasil konvolusi sehingga jumlah parameter model berkurang dan komputasi menjadi
-lebih efisien. Operasi \textit{max pooling} yang paling umum digunakan mengambil
-nilai maksimum dari setiap wilayah \textit{pooling}.
+Lapisan \textit{pooling} berfungsi untuk mengurangi dimensi spasial dari \textit{feature map} hasil konvolusi sehingga jumlah parameter model berkurang dan komputasi menjadi lebih efisien. Operasi \textit{max pooling} yang paling umum digunakan mengambil nilai maksimum dari setiap wilayah \textit{pooling} lokal tertentu pada peta fitur \parencite{goodfellow2016}.
+
+Operasi \textit{pooling} yang paling populer digunakan adalah \textit{max pooling} dan \textit{average pooling}. \textit{Max pooling} bekerja dengan mengambil nilai piksel maksimum dari setiap wilayah lokal tertentu pada peta fitur, yang sangat efektif untuk menonjolkan fitur-fitur dominan seperti tepi tajam atau kontras warna tinggi. Sebaliknya, \textit{average pooling} menghitung nilai rata-rata dari seluruh piksel dalam wilayah tersebut, yang cenderung menghasilkan representasi fitur yang lebih halus dan merata.
+
+Selain mengurangi kompleksitas komputasi, lapisan \textit{pooling} juga berperan dalam menciptakan sifat invarian translasi (\textit{translation invariance}) pada model. Hal ini berarti model CNN tetap mampu mengenali fitur penting meskipun posisi objek di dalam citra mengalami pergeseran ringan. Kehadiran lapisan \textit{pooling} sangat krusial dalam sistem pengenalan wajah untuk mengatasi variasi kemiringan atau pergeseran posisi wajah mahasiswa saat menghadap kamera presensi.
 
 \section{Arsitektur \textit{MobileNetV2}}
 
-\textit{MobileNetV2} merupakan arsitektur CNN yang dikembangkan oleh Sandler
-\textit{et al}. (2018) dari Google yang dirancang khusus untuk perangkat mobile dan
-sistem \textit{embedded} dengan sumber daya komputasi terbatas. Inovasi utama
-\textit{MobileNetV2} adalah penggunaan blok \textit{inverted residual} dengan koneksi
-\textit{linear bottleneck} yang secara signifikan mengurangi jumlah parameter tanpa
-mengorbankan akurasi secara substansial.
+\textit{MobileNetV2} merupakan arsitektur CNN yang dikembangkan oleh \textcite{sandler2018} dari Google yang dirancang khusus untuk perangkat mobile dan sistem \textit{embedded} dengan sumber daya komputasi terbatas. Inovasi utama \textit{MobileNetV2} adalah penggunaan blok \textit{inverted residual} dengan koneksi \textit{linear bottleneck} yang secara signifikan mengurangi jumlah parameter tanpa mengorbankan akurasi secara substansial.
+
+Kunci efisiensi \textit{MobileNetV2} terletak pada penggunaan \textit{Depthwise Separable Convolution}, yang membagi operasi konvolusi standar menjadi dua tahap terpisah: \textit{depthwise convolution} untuk menyaring fitur spasial pada setiap saluran input secara independen, dan \textit{pointwise convolution} (konvolusi 1x1) untuk menggabungkan informasi antar saluran \parencite{howard2017}. Pendekatan ini secara matematis mampu memangkas beban komputasi hingga 8 hingga 9 kali lipat dibandingkan dengan konvolusi konvensional tanpa adanya penurunan akurasi yang signifikan.
+
+Selain itu, arsitektur ini memperkenalkan koneksi residu terbalik (\textit{inverted residuals}) dan \textit{linear bottlenecks} \parencite{chollet2017}. Blok residu terbalik menghubungkan lapisan \textit{bottleneck} (representasi kompak) dengan lapisan \textit{bottleneck} berikutnya menggunakan \textit{skip connection} setelah melalui ekspansi dimensi internal. Penggunaan aktivasi \textit{linear} pada lapisan \textit{bottleneck} terbukti mencegah hilangnya informasi penting selama proses pemadatan fitur spasial wajah yang bernilai non-negatif, yang sangat krusial untuk menjaga akurasi ekstraksi wajah mahasiswa.
 
 \section{Pengenalan Wajah (\textit{Face Recognition})}
 
-Pengenalan wajah (\textit{face recognition}) adalah teknologi biometrik yang
-mengidentifikasi atau memverifikasi identitas seseorang berdasarkan karakteristik
-wajahnya. Proses pengenalan wajah umumnya terdiri dari tiga tahap utama, yaitu
-deteksi wajah (\textit{face detection}), ekstraksi fitur (\textit{feature extraction}),
-dan pencocokan (\textit{matching}) (Kumar dan Singh, 2022).
+Pengenalan wajah (\textit{face recognition}) adalah teknologi biometrik yang mengidentifikasi atau memverifikasi identitas seseorang berdasarkan karakteristik wajahnya. Proses pengenalan wajah umumnya terdiri dari tiga tahap utama, yaitu deteksi wajah (\textit{face detection}), ekstraksi fitur (\textit{feature extraction}), dan pencocokan (\textit{matching}) \parencite{kumar2022}.
+
+Tahap deteksi wajah bertujuan untuk mengisolasi area wajah mahasiswa dari latar belakang gambar menggunakan algoritma pelokalan objek. Setelah wajah terdeteksi, dilakukan tahap penyelarasan wajah (\textit{face alignment}) menggunakan titik penanda wajah (\textit{facial landmarks}) untuk mensejajarkan mata, hidung, dan mulut guna meminimalkan efek variasi sudut kepala. Selanjutnya, tahap ekstraksi fitur akan mengubah gambar wajah yang telah diselaraskan menjadi vektor representasi numerik (\textit{embedding}) berdimensi tinggi yang unik bagi setiap individu \parencite{schroff2015}.
+
+Tahap terakhir adalah pencocokan (\textit{matching}) dan klasifikasi, di mana vektor representasi wajah yang baru diekstrak dibandingkan dengan database wajah mahasiswa terdaftar. Pencocokan dapat dilakukan menggunakan perhitungan jarak geometris seperti \textit{Euclidean distance} atau \textit{Cosine similarity}, maupun menggunakan lapisan klasifikasi \textit{Softmax} pada model pembelajaran mendalam \parencite{deng2019}. Dalam sistem presensi otomatis, pencocokan yang berhasil dengan nilai ambang batas (\textit{threshold}) tertentu akan mencatat kehadiran mahasiswa bersangkutan secara \textit{real-time}.
 
 \section{\textit{Transfer Learning}}
 
-\textit{Transfer learning} merupakan teknik dalam \textit{machine learning} di mana
-pengetahuan yang diperoleh dari pelatihan model pada satu tugas atau dataset
-dimanfaatkan kembali sebagai titik awal untuk menyelesaikan tugas yang berbeda
-namun masih berkaitan (Pan dan Yang, 2020). Pendekatan ini sangat efektif ketika
-data berlabel yang tersedia untuk tugas target relatif terbatas.
+\textit{Transfer learning} merupakan teknik dalam \textit{machine learning} di mana pengetahuan yang diperoleh dari pelatihan model pada satu tugas atau dataset dimanfaatkan kembali sebagai titik awal untuk menyelesaikan tugas yang berbeda namun masih berkaitan \parencite{pan2020}. Pendekatan ini sangat efektif ketika data berlabel yang tersedia untuk tugas target relatif terbatas.
+
+Dalam implementasinya, \textit{transfer learning} pada jaringan saraf tiruan umumnya dilakukan melalui dua pendekatan utama: ekstraksi fitur (\textit{feature extraction}) dan penalaan halus (\textit{fine-tuning}). Pada pendekatan ekstraksi fitur, lapisan-lapisan ekstraktor fitur dari model yang telah dilatih sebelumnya dibekukan (\textit{frozen}), dan hanya lapisan klasifikasi baru di bagian atas (\textit{head}) yang dilatih menggunakan dataset target. Pendekatan ini sangat efisien secara waktu dan mencegah terjadinya \textit{overfitting} ketika jumlah gambar wajah mahasiswa tergolong sedikit.
+
+Sementara itu, pendekatan penalaan halus (\textit{fine-tuning}) membiarkan sebagian atau seluruh lapisan ekstraktor fitur ikut dilatih kembali dengan laju pembelajaran (\textit{learning rate}) yang sangat kecil setelah model klasifikasi baru konvergen. Hal ini memungkinkan representasi filter pada model dasar untuk menyesuaikan diri dengan karakteristik spesifik dari wajah mahasiswa dalam dataset target. Kombinasi kedua pendekatan ini terbukti memberikan kinerja pengenalan wajah yang sangat presisi dengan waktu konvergensi pelatihan yang sangat singkat.
 
 \section{Penelitian Terdahulu}
 
-Beberapa penelitian terdahulu yang relevan dengan topik pengenalan wajah dan sistem
-presensi otomatis dirangkum dalam Tabel \ref{tab:penelitian_terkait}.
+Beberapa penelitian terdahulu yang relevan dengan topik pengenalan wajah dan sistem presensi otomatis dirangkum dalam Tabel \ref{tab:penelitian_terkait}.
 
 \begin{table}[H]
 	\caption{Penelitian Terkait}
@@ -99,17 +85,17 @@ presensi otomatis dirangkum dalam Tabel \ref{tab:penelitian_terkait}.
 		\textbf{No} & \textbf{Penulis \& Tahun} &
 		\textbf{Metode} & \textbf{Hasil} & \textbf{Perbedaan} \\
 		\hline
-		1 & Chen, Li dan Wang (2022) &
+		1 & \textcite{chen2022} &
 		\textit{Eigenface} + SVM &
 		Akurasi 89\% &
 		Penelitian ini menggunakan CNN yang lebih robust \\
 		\hline
-		2 & Sari, Jannah dan Meuraxa (2022) &
+		2 & \textcite{sari2022} &
 		LBPH &
 		Akurasi 93\% &
 		Penelitian ini menggunakan \textit{deep learning} \\
 		\hline
-		3 & Firdaus, Rahman dan Kurniawan (2023) &
+		3 & \textcite{firdaus2023} &
 		\textit{FaceNet} &
 		Akurasi 96\% &
 		Penelitian ini mengintegrasikan sistem presensi web \\
@@ -117,7 +103,6 @@ presensi otomatis dirangkum dalam Tabel \ref{tab:penelitian_terkait}.
 	\end{tabularx}
 \end{table}
 
-Berdasarkan Tabel \ref{tab:penelitian_terkait}, dapat dilihat bahwa penelitian ini
-memiliki keunggulan dalam hal pendekatan yang digunakan, di mana arsitektur CNN
-berbasis \textit{MobileNetV2} dengan \textit{transfer learning} memberikan keseimbangan
-optimal antara akurasi dan efisiensi komputasi.
+Berdasarkan Tabel \ref{tab:penelitian_terkait}, dapat dilihat bahwa penelitian ini memiliki keunggulan dalam hal pendekatan yang digunakan, di mana arsitektur CNN berbasis \textit{MobileNetV2} dengan \textit{transfer learning} memberikan keseimbangan optimal antara akurasi dan efisiensi komputasi.
+
+Penelitian terdahulu yang dilakukan oleh \textcite{chen2022} menunjukkan kelemahan metode klasik dalam mengatasi perubahan pencahayaan ekstrem, sedangkan penelitian \textcite{sari2022} memiliki beban komputasi tinggi jika jumlah kelas bertambah. Melalui penggunaan arsitektur \textit{MobileNetV2} teroptimasi dan \textit{transfer learning}, penelitian ini berhasil mengatasi keterbatasan komputasi pada perangkat tepi (\textit{edge devices}) sekaligus meningkatkan ketahanan pengenalan wajah mahasiswa terhadap variasi sudut pandang dan pencahayaan ruangan kelas di Universitas Gunadarma.

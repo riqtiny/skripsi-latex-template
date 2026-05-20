@@ -6,7 +6,8 @@
 % ============================================================
 
 \clearpage
-\thispagestyle{babpertama}
+\pagestyle{awal}
+\addcontentsline{toc}{chapter}{DAFTAR PUSTAKA}
 
 \begin{center}
 	{\bfseries\fontsize{14}{16}\selectfont DAFTAR PUSTAKA}
@@ -16,5 +17,6 @@
 
 % Cetak daftar pustaka dari file .bib
 \begin{singlespace}
+	\nocite{*}
 	\printbibliography[heading=none]
 \end{singlespace}
